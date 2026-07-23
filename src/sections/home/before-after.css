@@ -1,0 +1,148 @@
+/* ==========================================================================
+   TEAMZ Shift - Before vs After Section Modular Stylesheet
+   ========================================================================== */
+
+/* Section backdrop & container */
+.before-after-section {
+  position: relative;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+  background-color: var(--color-background-custom, #FFFFFF);
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .before-after-section {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+}
+
+/* Tab Switcher Controls */
+.before-after-tab-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 640px) {
+  .before-after-tab-wrapper {
+    margin-bottom: 3rem;
+  }
+}
+
+.before-after-tab-container {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.375rem;
+  border-radius: 9999px;
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.before-after-tab-container::-webkit-scrollbar {
+  display: none;
+}
+
+.before-after-tab-btn {
+  padding: 0.5rem 1.25rem;
+  border-radius: 9999px;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  color: rgba(15, 23, 42, 0.7);
+}
+
+.before-after-tab-btn.active {
+  background: #0F172A;
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
+}
+
+/* Before TEAMZ Panel Card */
+.before-card-panel {
+  position: relative;
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+  background: rgba(244, 63, 94, 0.02);
+  border: 1px solid rgba(244, 63, 94, 0.15);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  transition: all 0.3s ease;
+}
+
+@media (min-width: 640px) {
+  .before-card-panel {
+    padding: 2.25rem;
+    border-radius: 1.5rem;
+  }
+}
+
+.before-card-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: #F43F5E;
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+}
+
+/* After TEAMZ Panel Card */
+.after-card-panel {
+  position: relative;
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+  background: #FFFFFF;
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  box-shadow: 0 12px 40px rgba(37, 99, 235, 0.08);
+  transition: all 0.3s ease;
+}
+
+@media (min-width: 640px) {
+  .after-card-panel {
+    padding: 2.25rem;
+    border-radius: 1.5rem;
+  }
+}
+
+.after-card-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(to right, #4F46E5, #2563EB, #D9A74A);
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+}
+
+/* Row Items */
+.shift-item-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  transition: background-color 0.2s ease;
+}
+
+.before-card-panel .shift-item-row:hover {
+  background-color: rgba(244, 63, 94, 0.04);
+}
+
+.after-card-panel .shift-item-row:hover {
+  background-color: rgba(37, 99, 235, 0.03);
+}

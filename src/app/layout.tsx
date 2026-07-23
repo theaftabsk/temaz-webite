@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
-import { Outfit } from "next/font/google";
 import "./globals.css";
-
-const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
-  variable: "--font-outfit",
-});
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Good Life | End-to-End Ecommerce Growth & Operations Partner",
+  title: "TEAMZ | Business Growth & Digital Transformation Partner",
   description:
-    "From ₹200 Cr turnover to a 12-state fulfilment footprint and 13+ national brand partners. Position Good Life as your premier e-commerce operations partner.",
+    "We Don't Build Campaigns. We Build Businesses. TEAMZ helps ambitious category leaders grow faster through digital transformation, branding, high-converting custom websites, AI automation, and performance-driven marketing.",
+  openGraph: {
+    title: "TEAMZ | Business Growth & Digital Transformation Partner",
+    description: "We Don't Build Campaigns. We Build Businesses. Engineering category leaders.",
+    url: "https://teamz.agency",
+    siteName: "TEAMZ Agency",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -20,8 +22,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={outfit.variable}>
-      <body>{children}</body>
+    <html lang="en">
+      <body className="antialiased bg-background-custom text-body-custom min-h-screen">
+        <Navbar />
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }
