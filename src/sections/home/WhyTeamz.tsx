@@ -19,7 +19,8 @@ export default function WhyTeamz() {
             {whyTeamzContent.heading}
           </span>
           <h2 className="font-space text-3xl sm:text-4xl md:text-5xl font-extrabold text-heading-custom leading-tight">
-            {whyTeamzContent.subheading}
+            We Don't Execute Tasks. <br className="hidden sm:inline" />
+            <span className="text-primary font-extrabold">We Engineer Growth.</span>
           </h2>
         </div>
 

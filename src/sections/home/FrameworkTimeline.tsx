@@ -21,7 +21,7 @@ export default function FrameworkTimeline() {
             {frameworkContent.heading}
           </span>
           <h2 className="font-space text-3xl sm:text-4xl md:text-5xl font-extrabold text-heading-custom leading-tight">
-            {frameworkContent.subheading}
+            Our Growth <span className="text-primary">Framework</span>
           </h2>
         </div>
 

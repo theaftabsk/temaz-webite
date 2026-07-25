@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 @import "tailwindcss";
 
@@ -13,12 +13,10 @@
   --color-body-custom: #475569;
   --color-muted-custom: #64748B;
   
-  --font-space: 'Space Grotesk', sans-serif;
-  --font-inter: 'Inter', sans-serif;
-  
-  --animate-pulse-glow: pulseGlow 3s infinite ease-in-out;
-  --animate-spin-slow: spinSlow 20s linear infinite;
-  --animate-float: float 6s ease-in-out infinite;
+  --font-opensans: 'Open Sans', sans-serif;
+  --font-space: 'Open Sans', sans-serif;
+  --font-inter: 'Open Sans', sans-serif;
+  --font-sans: 'Open Sans', sans-serif;
 }
 
 @keyframes pulseGlow {
@@ -43,18 +41,24 @@
 }
 
 /* ═══════════════════════════════════════════════
-   BASE RESET & PREMIUM THEMING
+   BASE RESET & UNIVERSAL OPEN SANS TYPOGRAPHY
    ═══════════════════════════════════════════════ */
 :root {
-  --font-space: 'Space Grotesk', sans-serif;
-  --font-inter: 'Inter', sans-serif;
+  --font-opensans: 'Open Sans', sans-serif;
+  --font-space: 'Open Sans', sans-serif;
+  --font-inter: 'Open Sans', sans-serif;
+  --font-sans: 'Open Sans', sans-serif;
+}
+
+*, ::before, ::after {
+  font-family: 'Open Sans', sans-serif !important;
 }
 
 html {
   scroll-behavior: smooth;
   background-color: #FFFFFF;
   color: #475569;
-  font-family: var(--font-inter);
+  font-family: 'Open Sans', sans-serif !important;
   overflow-x: hidden;
 }
 
@@ -64,6 +68,7 @@ body {
   min-height: 100vh;
   margin: 0;
   padding: 0;
+  font-family: 'Open Sans', sans-serif !important;
 }
 
 /* Scrollbar Customization */

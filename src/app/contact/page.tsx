@@ -104,7 +104,7 @@ export default function ContactPage() {
             <div className="space-y-3 sm:space-y-4">
               {/* WhatsApp */}
               <a
-                href="https://wa.me/15550199"
+                href="https://wa.me/919811352666"
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-start gap-3.5 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-surface-card border border-black/5 hover:border-secondary/35 transition-all duration-300 group shadow-xs"
@@ -117,7 +117,7 @@ export default function ContactPage() {
                     WhatsApp Chat
                   </span>
                   <span className="block text-sm sm:text-base font-bold text-heading-custom font-space mt-1">
-                    +1 (555) 0199
+                    +91-9811352666
                   </span>
                   <span className="flex items-center gap-1.5 text-xs text-secondary font-semibold font-inter mt-1">
                     <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
@@ -128,7 +128,7 @@ export default function ContactPage() {
 
               {/* Call */}
               <a
-                href="tel:+15550199"
+                href="tel:+919811352666"
                 className="flex items-start gap-3.5 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-surface-card border border-black/5 hover:border-primary/35 transition-all duration-300 group shadow-xs"
               >
                 <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
@@ -139,17 +139,17 @@ export default function ContactPage() {
                     Hotline Call
                   </span>
                   <span className="block text-sm sm:text-base font-bold text-heading-custom font-space mt-1">
-                    +1 (555) 0199
+                    +91-9811352666
                   </span>
                   <span className="block text-xs text-muted-custom font-inter mt-1 font-medium">
-                    Mon-Fri, 9:00 AM - 6:00 PM EST
+                    Mon-Fri, 9:00 AM - 6:00 PM IST
                   </span>
                 </div>
               </a>
 
               {/* Email */}
               <a
-                href="mailto:growth@teamz.in"
+                href="mailto:mvasir@gmail.com"
                 className="flex items-start gap-3.5 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-surface-card border border-black/5 hover:border-primary/35 transition-all duration-300 group shadow-xs"
               >
                 <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
@@ -160,28 +160,13 @@ export default function ContactPage() {
                     Direct Email
                   </span>
                   <span className="block text-sm sm:text-base font-bold text-heading-custom font-space mt-1">
-                    growth@teamz.in
+                    mvasir@gmail.com
                   </span>
                   <span className="block text-xs text-muted-custom font-inter mt-1 font-medium">
                     For RFPs, partnerships & career queries
                   </span>
                 </div>
               </a>
-
-              {/* Office */}
-              <div id="office" className="flex items-start gap-3.5 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-surface-card border border-black/5 shadow-xs">
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-black/5 flex items-center justify-center text-heading-custom shrink-0 mt-0.5">
-                  <MapPin className="w-4 h-4 sm:w-5 sm:h-5" />
-                </div>
-                <div>
-                  <span className="block text-[10px] sm:text-[11px] font-space uppercase tracking-widest text-muted-custom font-extrabold">
-                    Headquarters
-                  </span>
-                  <span className="block text-xs sm:text-sm font-bold text-heading-custom mt-1 leading-relaxed font-space">
-                    Level 14, Enterprise Tech Center, Silicon Valley
-                  </span>
-                </div>
-              </div>
             </div>
           </motion.div>
 

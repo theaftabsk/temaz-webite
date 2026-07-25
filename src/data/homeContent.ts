@@ -111,7 +111,7 @@ export const whyTeamzContent = {
 
 export const industriesContent = {
   heading: "WHO WE SERVE",
-  subheading: "We Partner With Businesses That Want To Grow",
+  subheading: "We Partner With Businesses That Are Hungry For Growth",
   footnote: "...TEAMZ becomes your Digital Growth Partner.",
   categories: [
     { name: "Startups", iconName: "Zap" },

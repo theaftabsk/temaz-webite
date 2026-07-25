@@ -94,7 +94,7 @@ export async function POST(req: Request) {
               <p style="margin: 0 0 16px 0; color: #475569; font-size: 14px;">
                 Want to speak directly with our senior growth lead right now instead of waiting? Click below to start an instant WhatsApp conversation:
               </p>
-              <a href="https://wa.me/15550199?text=Hi%20TEAMZ%2C%20I%20just%20submitted%20a%20strategy%20request%20for%20${encodeURIComponent(company || name)}" style="display: inline-block; background-color: #16a34a; color: #ffffff; font-weight: bold; text-decoration: none; padding: 12px 24px; border-radius: 9999px; font-size: 14px;">
+              <a href="https://wa.me/919811352666?text=Hi%20TEAMZ%2C%20I%20just%20submitted%20a%20strategy%20request%20for%20${encodeURIComponent(company || name)}" style="display: inline-block; background-color: #16a34a; color: #ffffff; font-weight: bold; text-decoration: none; padding: 12px 24px; border-radius: 9999px; font-size: 14px;">
                 💬 Chat Directly on WhatsApp
               </a>
             </div>

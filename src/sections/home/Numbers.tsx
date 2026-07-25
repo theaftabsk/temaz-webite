@@ -29,7 +29,8 @@ export default function Numbers() {
             {numbersContent.heading}
           </span>
           <h2 className="font-space text-3xl sm:text-4xl md:text-5xl font-extrabold text-heading-custom leading-tight">
-            {numbersContent.subheading}
+            We Measure What Actually <br className="hidden sm:inline" />
+            <span className="text-primary font-extrabold">Grows Your Business</span>
           </h2>
         </div>
 

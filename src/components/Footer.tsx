@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { Mail, Phone, MapPin, Send, MessageCircle } from "lucide-react";
+import TeamzLogo from "@/components/TeamzLogo";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -17,35 +18,14 @@ export default function Footer() {
           
           {/* Brand Col */}
           <div className="space-y-5">
-            {/* Pure Clean Logo Text Mark (No Icon) */}
+            {/* Pure Clean Logo Text Mark */}
             <Link href="/" className="flex items-center group">
-              <span className="font-space text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950">
-                TEAM<span className="text-blue-600">Z</span>
-              </span>
+              <TeamzLogo lightMode={true} size="md" />
             </Link>
             
             <p className="text-sm text-body-custom/85 leading-relaxed font-inter font-medium">
               We Don't Build Campaigns. We Build Businesses. Engineering sustainable growth through digital transformation, custom technology, and performance marketing.
             </p>
-            
-            <div className="flex items-center gap-3 pt-2">
-              {[
-                { label: "in", href: "https://linkedin.com" },
-                { label: "fb", href: "https://facebook.com" },
-                { label: "ig", href: "https://instagram.com" },
-                { label: "yt", href: "https://youtube.com" }
-              ].map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="w-9 h-9 rounded-full bg-black/5 border border-black/10 flex items-center justify-center text-xs font-bold text-heading-custom hover:bg-slate-900 hover:text-white transition-all duration-200"
-                >
-                  {s.label}
-                </a>
-              ))}
-            </div>
           </div>
 
           {/* Quick Links */}
@@ -110,29 +90,22 @@ export default function Footer() {
             
             <div className="space-y-3 font-inter text-sm font-medium text-body-custom/85">
               <a
-                href="mailto:growth@teamz.in"
+                href="mailto:mvasir@gmail.com"
                 className="flex items-center gap-3 p-3 rounded-xl bg-black/[0.02] border border-black/5 hover:border-primary/30 hover:bg-black/[0.04] transition-all"
               >
                 <Mail className="w-4 h-4 text-primary shrink-0" />
-                <span className="text-heading-custom font-semibold">growth@teamz.in</span>
+                <span className="text-heading-custom font-semibold">mvasir@gmail.com</span>
               </a>
 
               <a
-                href="https://wa.me/15550199"
+                href="https://wa.me/919811352666"
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-3 p-3 rounded-xl bg-black/[0.02] border border-black/5 hover:border-secondary/30 hover:bg-black/[0.04] transition-all"
               >
                 <MessageCircle className="w-4 h-4 text-secondary shrink-0" />
-                <span className="text-heading-custom font-semibold">+1 (555) 0199</span>
+                <span className="text-heading-custom font-semibold">+91-9811352666</span>
               </a>
-
-              <div className="flex items-start gap-3 p-3 rounded-xl bg-black/[0.02] border border-black/5">
-                <MapPin className="w-4 h-4 text-accent shrink-0 mt-0.5" />
-                <span className="text-xs text-body-custom/80 leading-relaxed font-medium">
-                  Headquarters: Tech Tower, Level 14, Digital District
-                </span>
-              </div>
             </div>
           </div>
 

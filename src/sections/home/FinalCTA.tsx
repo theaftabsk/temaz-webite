@@ -20,10 +20,10 @@ export default function FinalCTA() {
         </div>
 
         <h2 className="font-space text-4xl sm:text-5xl md:text-6xl font-extrabold text-heading-custom leading-tight mb-6">
-          {finalCTAContent.heading}
+          Ready to Scale Your <span className="text-primary">Business?</span>
         </h2>
         
-        <p className="text-base sm:text-lg md:text-xl text-body-custom/80 leading-relaxed max-w-3xl mx-auto mb-10 font-inter">
+        <p className="text-base sm:text-lg md:text-xl text-slate-950 font-bold leading-relaxed max-w-3xl mx-auto mb-10 font-inter">
           {finalCTAContent.description}
         </p>
 

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowRight, Activity } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import TeamzLogo from "@/components/TeamzLogo";
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -70,13 +71,7 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
           {/* Pure Clean Logo Text Mark (No Icon) */}
           <Link href="/" className="flex items-center group">
-            <span
-              className={`font-space text-2xl sm:text-3xl font-extrabold tracking-tight transition-colors duration-200 ${
-                isDark ? "text-white" : "text-slate-950"
-              }`}
-            >
-              TEAM<span className={isDark ? "text-blue-400" : "text-blue-600"}>Z</span>
-            </span>
+            <TeamzLogo lightMode={!isDark} size="md" />
           </Link>
 
           {/* Desktop Nav Links */}
@@ -87,7 +82,7 @@ export default function Navbar() {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`relative py-2 font-inter text-[15px] font-medium transition-colors duration-200 ${linkColorClass}`}
+                  className={`relative py-2 font-sans text-[14px] font-bold tracking-wider uppercase transition-colors duration-200 ${linkColorClass}`}
                 >
                   {link.name}
                   {isActive && (

@@ -57,7 +57,7 @@ export default function Problem() {
               The Reality
             </span>
             <h2 className="font-space text-2xl sm:text-4xl md:text-5xl font-extrabold text-heading-custom leading-tight">
-              {problemContent.heading}
+              Every Business <span className="text-primary font-extrabold">Wants Growth.</span>
             </h2>
             <p className="text-base sm:text-lg text-heading-custom font-semibold leading-relaxed font-inter">
               {problemContent.intro}

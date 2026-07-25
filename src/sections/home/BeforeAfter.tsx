@@ -46,7 +46,8 @@ export default function BeforeAfter() {
             {beforeAfterContent.heading}
           </span>
           <h2 className="font-space text-2xl sm:text-4xl md:text-5xl font-extrabold text-heading-custom leading-tight">
-            {beforeAfterContent.subheading}
+            We Don't Sell Marketing. <br className="hidden sm:inline" />
+            <span className="text-primary font-extrabold">We Create Business Transformation.</span>
           </h2>
         </motion.div>
 

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <rect width="512" height="512" rx="110" fill="#050508"/>
+  <g transform="translate(28, 196) scale(0.9)">
+    <!-- T -->
+    <path d="M 0 10 H 70 V 30 H 46 V 110 H 24 V 30 H 0 V 10 Z" fill="#FFFFFF"/>
+    <!-- E -->
+    <g transform="translate(85, 10)">
+      <rect x="0" y="0" width="70" height="22" rx="2" fill="#FFFFFF"/>
+      <rect x="0" y="39" width="70" height="22" rx="2" fill="#FFFFFF"/>
+      <rect x="0" y="78" width="70" height="22" rx="2" fill="#FFFFFF"/>
+    </g>
+    <!-- A -->
+    <path d="M 215 10 L 255 110 H 230 L 215 70 L 200 110 H 175 L 215 10 Z" fill="#FFFFFF"/>
+    <!-- M -->
+    <path d="M 265 10 H 288 L 310 72 L 332 10 H 355 V 110 H 333 V 45 L 316 95 H 304 L 287 45 V 110 H 265 V 10 Z" fill="#FFFFFF"/>
+    <!-- Z -->
+    <path d="M 370 10 H 455 V 32 L 404 88 H 455 V 110 H 370 V 88 L 421 32 H 370 V 10 Z" fill="#1D68FE"/>
+  </g>
+</svg>

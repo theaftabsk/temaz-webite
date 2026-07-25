@@ -39,7 +39,7 @@ export default function IndustriesTeaser() {
             {industriesContent.heading}
           </span>
           <h2 className="font-space text-3xl sm:text-4xl md:text-5xl font-extrabold text-heading-custom leading-tight">
-            {industriesContent.subheading}
+            We Partner With Businesses <span className="text-primary font-extrabold">That Are Hungry For Growth</span>
           </h2>
         </div>
 

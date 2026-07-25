@@ -45,7 +45,7 @@ export default function AboutPage() {
           </span>
           <h1 className="font-space text-2xl sm:text-5xl md:text-6xl font-extrabold text-heading-custom leading-tight">
             We Don't Execute Tasks. <br className="hidden sm:inline" />
-            <span className="text-primary">We Engineer Growth.</span>
+            <span className="text-primary font-extrabold">We Engineer Growth.</span>
           </h1>
           <p className="text-sm sm:text-lg text-body-custom/80 leading-relaxed font-inter font-medium px-2 sm:px-0">
             Discover the philosophy, mission, and operational standards that set TEAMZ apart from traditional marketing agencies.
@@ -177,7 +177,7 @@ export default function AboutPage() {
               CORE PRINCIPLES
             </span>
             <h2 className="font-space text-2xl sm:text-4xl font-extrabold text-heading-custom">
-              Values That Drive Our Execution
+              Values That Drive Our <span className="text-primary font-extrabold">Execution</span>
             </h2>
           </div>
 
@@ -208,24 +208,42 @@ export default function AboutPage() {
           </div>
         </div>
 
-        {/* CTA Banner */}
-        <div className="p-6 sm:p-12 rounded-2xl sm:rounded-3xl bg-surface-card border border-black/5 text-center max-w-4xl mx-auto shadow-xl space-y-5 sm:space-y-6">
-          <h3 className="font-space text-xl sm:text-3xl font-extrabold text-heading-custom">
-            Ready to Engineer Your Business Growth?
-          </h3>
-          <p className="font-inter text-xs sm:text-base text-body-custom/80 max-w-xl mx-auto font-medium">
-            Partner with TEAMZ to replace uncoordinated marketing with a high-converting digital growth system.
-          </p>
-          <div>
+        {/* Simple & Professional CTA Banner */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="p-8 sm:p-12 rounded-2xl sm:rounded-3xl bg-surface-card border border-black/10 text-center max-w-4xl mx-auto shadow-sm space-y-6"
+        >
+          <div className="space-y-3">
+            <span className="text-xs uppercase tracking-widest text-primary font-bold font-sans block">
+              START YOUR TRANSFORMATION
+            </span>
+
+            <h3 className="font-sans text-2xl sm:text-4xl font-bold text-heading-custom leading-tight">
+              Ready to Engineer Your <span className="text-primary font-extrabold">Business Growth?</span>
+            </h3>
+
+            <p className="font-sans text-sm sm:text-base text-body-custom/85 max-w-2xl mx-auto font-medium leading-relaxed">
+              Partner with TEAMZ to replace uncoordinated marketing with a high-converting digital growth system.
+            </p>
+          </div>
+
+          <div className="pt-2 flex flex-col items-center gap-3">
             <Link
               href="/contact"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-slate-900 text-white font-semibold text-xs sm:text-sm hover:bg-slate-800 transition-all duration-200 btn-glow shadow-md"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800 transition-all duration-200 shadow-md group active:scale-95"
             >
               <span>Book Strategy Consultation</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
+
+            <span className="text-xs text-muted-custom font-medium">
+              Free 30-Minute Consultation • No Obligation
+            </span>
           </div>
-        </div>
+        </motion.div>
 
       </div>
     </main>

@@ -76,10 +76,12 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 0.95 }}
           transition={{ duration: 1.5, delay: 0.6 }}
-          className="hero-footer-claim flex items-center justify-center gap-2"
+          className="mt-12 sm:mt-16 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-slate-900/90 border border-slate-700/60 shadow-xl"
         >
-          <Trophy className="w-4 h-4 text-primary shrink-0" />
-          <span>A digital growth engine — not a to-do list of marketing tasks</span>
+          <Trophy className="w-4 h-4 text-amber-400 shrink-0" />
+          <span className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-100 font-sans">
+            A digital growth engine — <span className="text-amber-400">not a to-do list of marketing tasks</span>
+          </span>
         </motion.div>
       </div>
     </section>
