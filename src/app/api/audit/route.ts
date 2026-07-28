@@ -21,7 +21,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const apiKey = process.env.RESEND_API_KEY || "re_AHYUR1gr_5MmAfhTXy9kNrvcBaW8jvUTz";
+    const apiKey = process.env.RESEND_API_KEY;
     // Send to both admin recipient emails
     const internalTeamEmails = ["mansip2023@gmail.com", "aftabsk0005@gmail.com"];
 
