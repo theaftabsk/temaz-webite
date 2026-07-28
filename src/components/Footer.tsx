@@ -90,21 +90,21 @@ export default function Footer() {
             
             <div className="space-y-3 font-inter text-sm font-medium text-body-custom/85">
               <a
-                href="mailto:mvasir@gmail.com"
+                href="mailto:info@teamz.in"
                 className="flex items-center gap-3 p-3 rounded-xl bg-black/[0.02] border border-black/5 hover:border-primary/30 hover:bg-black/[0.04] transition-all"
               >
                 <Mail className="w-4 h-4 text-primary shrink-0" />
-                <span className="text-heading-custom font-semibold">mvasir@gmail.com</span>
+                <span className="text-heading-custom font-semibold">info@teamz.in</span>
               </a>
 
               <a
-                href="https://wa.me/919811352666"
+                href="https://wa.me/918810418647"
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-3 p-3 rounded-xl bg-black/[0.02] border border-black/5 hover:border-secondary/30 hover:bg-black/[0.04] transition-all"
               >
                 <MessageCircle className="w-4 h-4 text-secondary shrink-0" />
-                <span className="text-heading-custom font-semibold">+91-9811352666</span>
+                <span className="text-heading-custom font-semibold">+91 88104 18647</span>
               </a>
             </div>
           </div>

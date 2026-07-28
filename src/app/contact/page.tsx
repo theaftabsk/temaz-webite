@@ -104,7 +104,7 @@ export default function ContactPage() {
             <div className="space-y-3 sm:space-y-4">
               {/* WhatsApp */}
               <a
-                href="https://wa.me/919811352666"
+                href="https://wa.me/918810418647"
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-start gap-3.5 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-surface-card border border-black/5 hover:border-secondary/35 transition-all duration-300 group shadow-xs"
@@ -117,7 +117,7 @@ export default function ContactPage() {
                     WhatsApp Chat
                   </span>
                   <span className="block text-sm sm:text-base font-bold text-heading-custom font-space mt-1">
-                    +91-9811352666
+                    +91 88104 18647
                   </span>
                   <span className="flex items-center gap-1.5 text-xs text-secondary font-semibold font-inter mt-1">
                     <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
@@ -128,7 +128,7 @@ export default function ContactPage() {
 
               {/* Call */}
               <a
-                href="tel:+919811352666"
+                href="tel:+918810418647"
                 className="flex items-start gap-3.5 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-surface-card border border-black/5 hover:border-primary/35 transition-all duration-300 group shadow-xs"
               >
                 <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
@@ -139,7 +139,7 @@ export default function ContactPage() {
                     Hotline Call
                   </span>
                   <span className="block text-sm sm:text-base font-bold text-heading-custom font-space mt-1">
-                    +91-9811352666
+                    +91 88104 18647
                   </span>
                   <span className="block text-xs text-muted-custom font-inter mt-1 font-medium">
                     Mon-Fri, 9:00 AM - 6:00 PM IST
@@ -149,7 +149,7 @@ export default function ContactPage() {
 
               {/* Email */}
               <a
-                href="mailto:mvasir@gmail.com"
+                href="mailto:info@teamz.in"
                 className="flex items-start gap-3.5 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-surface-card border border-black/5 hover:border-primary/35 transition-all duration-300 group shadow-xs"
               >
                 <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
@@ -160,7 +160,7 @@ export default function ContactPage() {
                     Direct Email
                   </span>
                   <span className="block text-sm sm:text-base font-bold text-heading-custom font-space mt-1">
-                    mvasir@gmail.com
+                    info@teamz.in
                   </span>
                   <span className="block text-xs text-muted-custom font-inter mt-1 font-medium">
                     For RFPs, partnerships & career queries

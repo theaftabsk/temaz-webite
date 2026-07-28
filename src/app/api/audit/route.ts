@@ -33,7 +33,7 @@ export async function POST(req: Request) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: "TEAMZ Growth Audit <growth@teamz.in>",
+        from: "TEAMZ Growth Audit <info@teamz.in>",
         to: internalTeamEmails,
         subject: `⚡ FREE AUDIT REQUEST: ${companyName} (${industry})`,
         html: `
@@ -94,7 +94,7 @@ export async function POST(req: Request) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: "TEAMZ Growth Audit <growth@teamz.in>",
+        from: "TEAMZ Growth Audit <info@teamz.in>",
         to: [email],
         subject: `📊 Your Free Digital Audit is Processing for ${companyName} | TEAMZ`,
         html: `
