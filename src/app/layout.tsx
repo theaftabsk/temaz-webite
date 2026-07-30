@@ -7,6 +7,11 @@ export const metadata: Metadata = {
   title: "TEAMZ | Business Growth & Digital Transformation Partner",
   description:
     "We Don't Build Campaigns. We Build Businesses. TEAMZ helps ambitious category leaders grow faster through digital transformation, branding, high-converting custom websites, AI automation, and performance-driven marketing.",
+  icons: {
+    icon: "/favicon.svg",
+    shortcut: "/favicon.svg",
+    apple: "/favicon.svg",
+  },
   openGraph: {
     title: "TEAMZ | Business Growth & Digital Transformation Partner",
     description: "We Don't Build Campaigns. We Build Businesses. Engineering category leaders.",

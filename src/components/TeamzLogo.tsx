@@ -14,21 +14,19 @@ export default function TeamzLogo({
   lightMode = false,
 }: TeamzLogoProps) {
   const sizeMap = {
-    sm:  { height: 32,  fontSize: 22, letterSpacing: 2 },
-    md:  { height: 40,  fontSize: 28, letterSpacing: 2.5 },
-    lg:  { height: 52,  fontSize: 36, letterSpacing: 3 },
-    xl:  { height: 72,  fontSize: 50, letterSpacing: 4 },
-    "2xl":{ height: 88, fontSize: 62, letterSpacing: 5 },
+    sm:   { height: 32, fontSize: 22, letterSpacing: 2,   gap: 6 },
+    md:   { height: 40, fontSize: 28, letterSpacing: 2.5, gap: 8 },
+    lg:   { height: 52, fontSize: 36, letterSpacing: 3,   gap: 10 },
+    xl:   { height: 72, fontSize: 50, letterSpacing: 4,   gap: 14 },
+    "2xl":{ height: 88, fontSize: 62, letterSpacing: 5,   gap: 18 },
   };
 
-  const { height, fontSize, letterSpacing } = sizeMap[size];
-  // TEAM width ≈ 4 chars × (fontSize * 0.68) + spacing; Z ≈ fontSize * 0.62
-  const teamWidth = fontSize * 0.68 * 4 + letterSpacing * 3;
-  const zWidth = fontSize * 0.68;
-  const totalWidth = teamWidth + letterSpacing + zWidth + 4;
+  const { height, fontSize, letterSpacing, gap } = sizeMap[size];
+  // Calculate width with ample space for "TEAM" + gap + "Z"
+  const totalWidth = fontSize * 0.72 * 5 + letterSpacing * 4 + gap;
   const teamColor = lightMode ? "#0F172A" : "#FFFFFF";
   const zColor = "#3B82F6";
-  const baselineY = height * 0.75;
+  const baselineY = height * 0.76;
 
   return (
     <div
@@ -44,30 +42,17 @@ export default function TeamzLogo({
         aria-label="TEAMZ Logo"
         role="img"
       >
-        {/* TEAM — white (or dark in lightMode) */}
         <text
           x="0"
           y={baselineY}
-          fontFamily="'Space Grotesk', 'Inter', 'Open Sans', sans-serif"
+          fontFamily="'Outfit', -apple-system, sans-serif"
           fontSize={fontSize}
-          fontWeight="800"
+          fontWeight="900"
           letterSpacing={letterSpacing}
-          fill={teamColor}
           style={{ fontVariantNumeric: "tabular-nums" }}
         >
-          TEAM
-        </text>
-
-        {/* Z — brand electric blue */}
-        <text
-          x={teamWidth + letterSpacing * 0.25}
-          y={baselineY}
-          fontFamily="'Space Grotesk', 'Inter', 'Open Sans', sans-serif"
-          fontSize={fontSize}
-          fontWeight="800"
-          fill={zColor}
-        >
-          Z
+          <tspan fill={teamColor}>TEAM</tspan>
+          <tspan fill={zColor} dx={gap}>Z</tspan>
         </text>
       </svg>
     </div>
