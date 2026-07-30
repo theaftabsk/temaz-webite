@@ -3,196 +3,147 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ArrowRight, Activity } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
 import TeamzLogo from "@/components/TeamzLogo";
 
 const navLinks = [
-  { name: "Home", href: "/" },
-  { name: "About", href: "/about" },
-  { name: "Services", href: "/services" },
-  { name: "Industries", href: "/industries" },
+  { name: "Home",         href: "/" },
+  { name: "About",        href: "/about" },
+  { name: "Services",     href: "/services" },
+  { name: "Industries",   href: "/industries" },
   { name: "Case Studies", href: "/case-studies" },
+  { name: "Audit",        href: "/audit" },
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
+  const [scrolled,      setScrolled]      = useState(false);
+  const [isMobileOpen,  setIsMobileOpen]  = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close mobile drawer on route changes
+  useEffect(() => { setIsMobileOpen(false); }, [pathname]);
+
+  // Prevent body scroll when mobile drawer is open
   useEffect(() => {
-    setIsOpen(false);
-  }, [pathname]);
-
-  const isHomePage = pathname === "/";
-  const isDark = isHomePage && !scrolled;
-
-  const headerBgClass = isDark
-    ? "py-5 bg-[#050508]/80 backdrop-blur-md border-b border-white/10 shadow-lg shadow-black/20"
-    : scrolled
-    ? "py-3.5 bg-white/90 backdrop-blur-md border-b border-black/10 shadow-sm"
-    : "py-5 bg-white/80 backdrop-blur-sm border-b border-black/5";
-
-  const linkColorClass = isDark
-    ? "text-slate-200 hover:text-white font-medium"
-    : scrolled
-    ? "text-slate-800 hover:text-primary font-medium"
-    : "text-slate-800/90 hover:text-slate-950 font-medium";
-
-  const auditBtnClass = isDark
-    ? "text-white border-white/20 hover:bg-white/10 hover:border-white/40"
-    : "text-slate-900 border-black/15 hover:bg-black/5 hover:border-black/30";
-
-  const bookBtnClass = isDark
-    ? "px-5 py-2.5 text-[14px] font-bold text-slate-950 bg-[#D9A74A] rounded-full hover:bg-[#C5963E] flex items-center gap-1.5 transition-all duration-200 group active:scale-95 shadow-[0_4px_14px_rgba(217,167,74,0.35)]"
-    : "px-5 py-2.5 text-[14px] font-semibold text-white bg-primary rounded-full hover:bg-primary/95 flex items-center gap-1.5 transition-all duration-200 group active:scale-95 btn-glow";
-
-  const toggleClass = isDark ? "text-white hover:bg-white/10" : "text-slate-900 hover:bg-black/5";
+    document.body.style.overflow = isMobileOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [isMobileOpen]);
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${headerBgClass}`}
-      >
-        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-          {/* Pure Clean Logo Text Mark (No Icon) */}
-          <Link href="/" className="flex items-center group">
-            <TeamzLogo lightMode={!isDark} size="md" />
-          </Link>
+      {/* ── HEADER ── */}
+      <header className={`header ${scrolled ? "scrolled" : ""}`}>
+        <div className="nav-container">
 
-          {/* Desktop Nav Links */}
-          <nav className="hidden lg:flex items-center gap-8">
-            {navLinks.map((link) => {
-              const isActive = pathname === link.href;
-              return (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className={`relative py-2 font-sans text-[14px] font-bold tracking-wider uppercase transition-colors duration-200 ${linkColorClass}`}
-                >
-                  {link.name}
-                  {isActive && (
-                    <motion.span
-                      layoutId="navActiveLine"
-                      className={`absolute bottom-0 left-0 right-0 h-0.5 ${
-                        isDark
-                          ? "bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.6)]"
-                          : "bg-primary shadow-[0_0_8px_rgba(79,70,229,0.3)]"
-                      }`}
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    />
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* Desktop Action Buttons */}
-          <div className="hidden lg:flex items-center gap-4">
-            <Link
-              href="/audit"
-              className={`px-5 py-2.5 text-[14px] font-semibold rounded-full transition-all duration-200 border ${auditBtnClass}`}
-            >
-              Free Growth Audit
-            </Link>
-            <Link href="/contact" className={bookBtnClass}>
-              <span>Book Session</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+          {/* LEFT: Logo */}
+          <div className="nav-left">
+            <Link href="/" className="flex items-center gap-2 select-none group">
+              <TeamzLogo
+                lightMode={scrolled}
+                size="md"
+              />
             </Link>
           </div>
 
-          {/* Mobile Hamburguer Toggle */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className={`lg:hidden p-2 rounded-lg transition-colors focus:outline-none ${toggleClass}`}
-            aria-label="Toggle Menu"
-          >
-            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
-      </header>
-
-      {/* Mobile Drawer Menu Overlay */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.2 }}
-            className={`fixed inset-x-0 top-[72px] z-30 lg:hidden flex flex-col p-6 gap-6 ${
-              isDark
-                ? "bg-[#050508]/95 backdrop-blur-xl border-b border-white/10 text-white shadow-2xl"
-                : "bg-white/95 backdrop-blur-lg border-b border-black/5 shadow-xl text-slate-900"
-            }`}
-          >
-            <nav className="flex flex-col gap-4">
-              {navLinks.map((link) => {
-                const isActive = pathname === link.href;
-                return (
+          {/* CENTER: Floating pill nav (desktop only) */}
+          <nav className="nav-center">
+            <ul className="nav-pill">
+              {navLinks.map((link) => (
+                <li key={link.name}>
                   <Link
-                    key={link.name}
                     href={link.href}
-                    className={`text-lg font-medium py-1 transition-colors duration-200 ${
-                      isActive
-                        ? isDark
-                          ? "text-amber-400 pl-2 border-l-2 border-amber-400 font-bold"
-                          : "text-primary pl-2 border-l-2 border-primary font-bold"
-                        : isDark
-                        ? "text-slate-200 hover:text-white"
-                        : "text-slate-700 hover:text-slate-950"
-                    }`}
+                    className={`nav-link ${pathname === link.href ? "active" : ""}`}
                   >
                     {link.name}
                   </Link>
-                );
-              })}
-            </nav>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-            <div
-              className={`flex flex-col gap-3 pt-4 border-t ${
-                isDark ? "border-white/10" : "border-black/5"
-              }`}
+          {/* RIGHT: CTA (desktop) + Hamburger (mobile) */}
+          <div className="nav-right">
+            <Link href="/contact" className="nav-cta nav-cta-desktop">
+              Book Session
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </Link>
+
+            {/* Mobile hamburger */}
+            <button
+              className={`nav-hamburger-mobile ${isMobileOpen ? "open" : ""}`}
+              onClick={() => setIsMobileOpen(!isMobileOpen)}
+              aria-label="Toggle menu"
             >
+              <span />
+              <span />
+              <span />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* ── MOBILE DRAWER ── */}
+      <div
+        className={`mobile-nav-overlay ${isMobileOpen ? "open" : ""}`}
+        onClick={() => setIsMobileOpen(false)}
+      >
+        <div
+          className={`mobile-nav-menu ${isMobileOpen ? "open" : ""}`}
+          onClick={(e) => e.stopPropagation()}
+        >
+          {/* Drawer header */}
+          <div className="mobile-nav-header">
+            <TeamzLogo lightMode={true} size="md" />
+            <button
+              className="mobile-nav-close"
+              onClick={() => setIsMobileOpen(false)}
+              aria-label="Close menu"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+                <path d="M18 6L6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          {/* Nav links */}
+          <nav className="mobile-nav-links">
+            {navLinks.map((link) => (
               <Link
-                href="/audit"
-                className={`w-full text-center py-3 text-[15px] font-semibold rounded-full transition-all duration-200 border ${
-                  isDark
-                    ? "text-white border-white/20 hover:bg-white/10"
-                    : "text-slate-900 border-black/10 hover:bg-black/5 hover:border-black/20"
-                }`}
+                key={link.name}
+                href={link.href}
+                className="mobile-nav-link"
+                onClick={() => setIsMobileOpen(false)}
               >
-                Free Growth Audit
+                <span>{link.name}</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
               </Link>
-              <Link
-                href="/contact"
-                className={`w-full text-center py-3 text-[15px] font-bold rounded-full flex items-center justify-center gap-1.5 transition-all duration-200 ${
-                  isDark
-                    ? "text-slate-950 bg-[#D9A74A] hover:bg-[#C5963E]"
-                    : "text-white bg-primary hover:bg-primary/95 btn-glow"
-                }`}
-              >
-                <span>Book Free Session</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            ))}
+          </nav>
+
+          {/* Footer CTA */}
+          <div className="mobile-nav-footer">
+            <Link
+              href="/contact"
+              className="mobile-nav-cta"
+              onClick={() => setIsMobileOpen(false)}
+            >
+              Book Free Session
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </Link>
+            <p className="mobile-nav-tagline">India&apos;s #1 Digital Growth Partner</p>
+          </div>
+        </div>
+      </div>
     </>
   );
 }

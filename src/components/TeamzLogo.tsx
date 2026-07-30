@@ -1,38 +1,75 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 
 interface TeamzLogoProps {
   className?: string;
   size?: "sm" | "md" | "lg" | "xl" | "2xl";
-  lightMode?: boolean; // Kept for compatibility if used elsewhere, though not strictly needed for image
+  lightMode?: boolean;
 }
 
 export default function TeamzLogo({
   className = "",
   size = "md",
-  lightMode = false
+  lightMode = false,
 }: TeamzLogoProps) {
-  // Height sizing
-  const heightMap = {
-    sm: "h-8 sm:h-10",
-    md: "h-10 sm:h-12",
-    lg: "h-14 sm:h-16",
-    xl: "h-20 sm:h-24",
-    "2xl": "h-24 sm:h-32"
+  const sizeMap = {
+    sm:  { height: 32,  fontSize: 22, letterSpacing: 2 },
+    md:  { height: 40,  fontSize: 28, letterSpacing: 2.5 },
+    lg:  { height: 52,  fontSize: 36, letterSpacing: 3 },
+    xl:  { height: 72,  fontSize: 50, letterSpacing: 4 },
+    "2xl":{ height: 88, fontSize: 62, letterSpacing: 5 },
   };
 
+  const { height, fontSize, letterSpacing } = sizeMap[size];
+  // TEAM width ≈ 4 chars × (fontSize * 0.68) + spacing; Z ≈ fontSize * 0.62
+  const teamWidth = fontSize * 0.68 * 4 + letterSpacing * 3;
+  const zWidth = fontSize * 0.68;
+  const totalWidth = teamWidth + letterSpacing + zWidth + 4;
+  const teamColor = lightMode ? "#0F172A" : "#FFFFFF";
+  const zColor = "#3B82F6";
+  const baselineY = height * 0.75;
+
   return (
-    <div className={`inline-flex items-center select-none ${heightMap[size]} ${className}`}>
-      <Image
-        src="/logo.png"
-        alt="TEAMZ Logo"
-        width={800}
-        height={200}
-        priority
-        className="h-full w-auto object-contain drop-shadow-md hover:drop-shadow-xl hover:scale-105 transition-all duration-300"
-      />
+    <div
+      className={`inline-flex items-center select-none ${className}`}
+      style={{ height }}
+    >
+      <svg
+        width={totalWidth}
+        height={height}
+        viewBox={`0 0 ${totalWidth} ${height}`}
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-label="TEAMZ Logo"
+        role="img"
+      >
+        {/* TEAM — white (or dark in lightMode) */}
+        <text
+          x="0"
+          y={baselineY}
+          fontFamily="'Space Grotesk', 'Inter', 'Open Sans', sans-serif"
+          fontSize={fontSize}
+          fontWeight="800"
+          letterSpacing={letterSpacing}
+          fill={teamColor}
+          style={{ fontVariantNumeric: "tabular-nums" }}
+        >
+          TEAM
+        </text>
+
+        {/* Z — brand electric blue */}
+        <text
+          x={teamWidth + letterSpacing * 0.25}
+          y={baselineY}
+          fontFamily="'Space Grotesk', 'Inter', 'Open Sans', sans-serif"
+          fontSize={fontSize}
+          fontWeight="800"
+          fill={zColor}
+        >
+          Z
+        </text>
+      </svg>
     </div>
   );
 }

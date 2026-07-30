@@ -2,11 +2,14 @@
 
 import React, { useState } from "react";
 import { z } from "zod";
-import { Sparkles, ArrowRight, ShieldCheck, Cpu, Terminal, Clock, CheckCircle2, ChevronLeft } from "lucide-react";
+import {
+  Sparkles, ArrowRight, Cpu, CheckCircle2, ChevronLeft, Terminal,
+} from "lucide-react";
 import { toast, Toaster } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
+import "./audit.css";
 
-// Zod schemas for each step validation
+// Zod schemas for step validation
 const step1Schema = z.object({
   companyName: z.string().min(2, "Company name must be at least 2 characters"),
   websiteUrl: z.string().url("Please enter a valid website URL (e.g. https://example.com)"),
@@ -40,7 +43,6 @@ export default function AuditPage() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Field change handler
   const handleInputChange = (field: string, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
     if (errors[field]) {
@@ -52,7 +54,6 @@ export default function AuditPage() {
     }
   };
 
-  // Step advancement with validation
   const nextStep = () => {
     let schema: z.ZodSchema<any>;
     if (step === 1) schema = step1Schema;
@@ -103,63 +104,83 @@ export default function AuditPage() {
     }
   };
 
-  // Progress percentage calculate
   const progressPercent = step === 1 ? 33 : step === 2 ? 66 : step === 3 ? 90 : 100;
 
   return (
-    <main className="relative bg-background-custom text-body-custom pt-28 sm:pt-32 pb-16 sm:pb-24 overflow-hidden min-h-screen">
+    <main className="ad-page">
       <Toaster position="top-right" theme="light" />
-      {/* Background radial spotlights */}
-      <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[500px] h-[320px] sm:h-[500px] rounded-full bg-primary/5 filter blur-[120px] sm:blur-[150px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-[280px] sm:w-[400px] h-[280px] sm:h-[400px] rounded-full bg-secondary/5 filter blur-[100px] sm:blur-[120px] pointer-events-none" />
 
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 relative z-10">
-        
-        {/* Progress header */}
-        {step < 4 && (
+      {/* ══════════════════ HERO BANNER ══════════════════ */}
+      <section className="ad-hero">
+        <div className="ad-hero-orb ad-hero-orb-1" />
+        <div className="ad-hero-orb ad-hero-orb-2" />
+
+        <div className="ad-hero-inner">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            className="ad-hero-eyebrow"
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="mb-8 sm:mb-12 space-y-3 sm:space-y-4 text-center"
           >
-            <span className="text-[11px] sm:text-[13px] uppercase tracking-widest text-primary font-extrabold font-space flex items-center justify-center gap-1.5">
-              <Cpu className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-secondary animate-pulse" />
-              INTERACTIVE DIAGNOSTIC PANEL
-            </span>
-            <h1 className="font-space text-2xl sm:text-4xl font-extrabold text-heading-custom">
-              Free Digital Growth Audit
-            </h1>
-            <p className="text-xs sm:text-sm text-body-custom/80 font-inter font-medium max-w-lg mx-auto px-2 sm:px-0">
-              Analyze your current bottlenecks and estimate your pipeline recovery potential.
-            </p>
-            
-            {/* Progress track */}
-            <div className="pt-3 sm:pt-4 max-w-md mx-auto">
-              <div className="h-1.5 bg-black/5 rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-gradient-to-r from-primary via-secondary to-accent transition-all duration-300"
-                  style={{ width: `${progressPercent}%` }}
-                />
-              </div>
-              <div className="flex items-center justify-between text-[10px] sm:text-[11px] text-muted-custom font-space uppercase mt-2 font-bold">
-                <span>1. Profile</span>
-                <span>2. Analysis</span>
-                <span>3. Contact</span>
-              </div>
-            </div>
+            <Cpu className="w-3.5 h-3.5" />
+            Interactive Diagnostic Panel
           </motion.div>
+
+          <motion.h1
+            className="ad-hero-h1"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.08 }}
+          >
+            Free Digital <span>Growth Audit</span>
+          </motion.h1>
+
+          <motion.p
+            className="ad-hero-sub"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.15 }}
+          >
+            Analyze your current bottlenecks and estimate your pipeline recovery potential. Takes only 2 minutes.
+          </motion.p>
+
+          <motion.div
+            className="ad-hero-stats"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.22 }}
+          >
+            <div className="ad-hero-stat"><div className="ad-hero-stat-dot" /><span>3-Step Quick Audit</span></div>
+            <div className="ad-hero-stat-sep" />
+            <div className="ad-hero-stat"><div className="ad-hero-stat-dot" /><span>Instant Bottleneck Analysis</span></div>
+            <div className="ad-hero-stat-sep" />
+            <div className="ad-hero-stat"><div className="ad-hero-stat-dot" /><span>PDF Report Dispatched</span></div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ══════════════════ BODY ══════════════════ */}
+      <div className="ad-body">
+
+        {/* Progress Bar */}
+        {step < 4 && (
+          <div className="ad-progress-box">
+            <div className="ad-progress-bar">
+              <div className="ad-progress-fill" style={{ width: `${progressPercent}%` }} />
+            </div>
+            <div className="ad-progress-steps">
+              <span className={step >= 1 ? "active" : ""}>1. Profile</span>
+              <span className={step >= 2 ? "active" : ""}>2. Analysis</span>
+              <span className={step >= 3 ? "active" : ""}>3. Contact</span>
+            </div>
+          </div>
         )}
 
-        {/* Form panel card */}
-        <div className="p-5 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl bg-surface-card border border-black/10 shadow-xl relative">
-          
+        {/* Form Card */}
+        <div className="ad-card">
+
           {step < 4 && (
-            <div className="absolute top-0 right-0 p-4 sm:p-6">
-              <span className="font-space text-[10px] sm:text-xs font-bold text-muted-custom uppercase">
-                Step {step} of 3
-              </span>
-            </div>
+            <div className="ad-card-step-badge">Step {step} of 3</div>
           )}
 
           <AnimatePresence mode="wait">
@@ -170,57 +191,44 @@ export default function AuditPage() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -15 }}
                 transition={{ duration: 0.25 }}
-                className="space-y-5 sm:space-y-6"
               >
-                <h3 className="font-space text-lg sm:text-xl font-bold text-heading-custom mb-2">
-                  Let's start with your company profile
-                </h3>
-                
-                {/* Company name input */}
-                <div className="space-y-1.5 sm:space-y-2">
-                  <label className="block text-[11px] sm:text-xs font-semibold text-body-custom uppercase font-space">
-                    Company / Organization Name *
-                  </label>
+                <h3 className="ad-card-h3">Let&apos;s start with your company profile</h3>
+
+                {/* Company Name */}
+                <div className="ad-form-group">
+                  <label className="ad-label">Company / Organization Name *</label>
                   <input
                     type="text"
                     placeholder="Enter company name"
                     value={formData.companyName}
                     onChange={(e) => handleInputChange("companyName", e.target.value)}
-                    className="w-full px-4 sm:px-5 py-3.5 sm:py-4 rounded-xl bg-black/[0.01] border border-black/10 focus:border-primary/50 text-heading-custom font-inter text-xs sm:text-sm focus:outline-none focus:ring-1 focus:ring-primary/30 font-medium"
+                    className="ad-input"
                   />
-                  {errors.companyName && (
-                    <p className="text-xs text-rose-600 font-medium font-inter">{errors.companyName}</p>
-                  )}
+                  {errors.companyName && <p className="ad-error-text">{errors.companyName}</p>}
                 </div>
 
                 {/* Website URL */}
-                <div className="space-y-1.5 sm:space-y-2">
-                  <label className="block text-[11px] sm:text-xs font-semibold text-body-custom uppercase font-space">
-                    Website URL *
-                  </label>
+                <div className="ad-form-group">
+                  <label className="ad-label">Website URL *</label>
                   <input
                     type="text"
                     placeholder="https://example.com"
                     value={formData.websiteUrl}
                     onChange={(e) => handleInputChange("websiteUrl", e.target.value)}
-                    className="w-full px-4 sm:px-5 py-3.5 sm:py-4 rounded-xl bg-black/[0.01] border border-black/10 focus:border-primary/50 text-heading-custom font-inter text-xs sm:text-sm focus:outline-none focus:ring-1 focus:ring-primary/30 font-medium"
+                    className="ad-input"
                   />
-                  {errors.websiteUrl && (
-                    <p className="text-xs text-rose-600 font-medium font-inter">{errors.websiteUrl}</p>
-                  )}
+                  {errors.websiteUrl && <p className="ad-error-text">{errors.websiteUrl}</p>}
                 </div>
 
-                {/* Industry list selection */}
-                <div className="space-y-1.5 sm:space-y-2">
-                  <label className="block text-[11px] sm:text-xs font-semibold text-body-custom uppercase font-space">
-                    Target Domain / Industry *
-                  </label>
+                {/* Industry */}
+                <div className="ad-form-group">
+                  <label className="ad-label">Target Domain / Industry *</label>
                   <select
                     value={formData.industry}
                     onChange={(e) => handleInputChange("industry", e.target.value)}
-                    className="w-full px-4 sm:px-5 py-3.5 sm:py-4 rounded-xl bg-black/[0.01] border border-black/10 focus:border-primary/50 text-heading-custom font-inter text-xs sm:text-sm focus:outline-none focus:ring-1 focus:ring-primary/30 bg-surface-card font-medium"
+                    className="ad-select"
                   >
-                    <option value="" disabled className="text-muted-custom">Select Industry</option>
+                    <option value="" disabled>Select Industry</option>
                     <option value="Healthcare">Healthcare</option>
                     <option value="Education">Education</option>
                     <option value="Manufacturing">Manufacturing</option>
@@ -231,16 +239,11 @@ export default function AuditPage() {
                     <option value="MSME">MSME</option>
                     <option value="Startups">Startups</option>
                   </select>
-                  {errors.industry && (
-                    <p className="text-xs text-rose-600 font-medium font-inter">{errors.industry}</p>
-                  )}
+                  {errors.industry && <p className="ad-error-text">{errors.industry}</p>}
                 </div>
 
-                <div className="pt-3 sm:pt-4 flex items-center justify-end">
-                  <button
-                    onClick={nextStep}
-                    className="w-full sm:w-auto px-6 py-3.5 text-xs sm:text-sm font-semibold text-white bg-slate-900 rounded-full hover:bg-slate-800 flex items-center justify-center gap-1.5 transition-all duration-200 btn-glow shadow-md"
-                  >
+                <div className="ad-actions">
+                  <button onClick={nextStep} className="ad-btn-next">
                     <span>Continue</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
@@ -255,78 +258,57 @@ export default function AuditPage() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -15 }}
                 transition={{ duration: 0.25 }}
-                className="space-y-5 sm:space-y-6"
               >
-                <h3 className="font-space text-lg sm:text-xl font-bold text-heading-custom mb-2">
-                  Evaluate primary growth friction
-                </h3>
+                <h3 className="ad-card-h3">Evaluate primary growth friction</h3>
 
-                {/* Bottleneck radio cards */}
-                <div className="space-y-2">
-                  <label className="block text-[11px] sm:text-xs font-semibold text-body-custom uppercase font-space mb-2">
+                {/* Bottleneck Radio Cards */}
+                <div className="ad-form-group">
+                  <label className="ad-label" style={{ marginBottom: "0.5rem" }}>
                     What is your single biggest bottleneck right now? *
                   </label>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+                  <div className="ad-bottleneck-grid">
                     {[
                       "Low Visibility & Search Ranking",
                       "High Ad Spend & Poor ROI",
                       "Low Website Conversion Rates",
-                      "Unpredictable Sales Leads Pipeline"
+                      "Unpredictable Sales Leads Pipeline",
                     ].map((item) => (
                       <button
                         key={item}
                         type="button"
                         onClick={() => handleInputChange("bottleneck", item)}
-                        className={`p-3.5 sm:p-4 rounded-xl border text-left font-inter text-xs transition-all ${
-                          formData.bottleneck === item
-                            ? "bg-slate-900 border-slate-800 text-white font-bold shadow-md"
-                            : "bg-black/[0.01] border-black/10 text-body-custom hover:border-black/20 font-medium"
-                        }`}
+                        className={`ad-bottleneck-btn ${formData.bottleneck === item ? "selected" : ""}`}
                       >
                         {item}
                       </button>
                     ))}
                   </div>
-                  {errors.bottleneck && (
-                    <p className="text-xs text-rose-600 font-medium font-inter">{errors.bottleneck}</p>
-                  )}
+                  {errors.bottleneck && <p className="ad-error-text">{errors.bottleneck}</p>}
                 </div>
 
-                {/* Staff size */}
-                <div className="space-y-1.5 sm:space-y-2 pt-2">
-                  <label className="block text-[11px] sm:text-xs font-semibold text-body-custom uppercase font-space">
-                    Current Company Staff Size *
-                  </label>
+                {/* Staff Size */}
+                <div className="ad-form-group" style={{ marginTop: "1.25rem" }}>
+                  <label className="ad-label">Current Company Staff Size *</label>
                   <select
                     value={formData.currentStaff}
                     onChange={(e) => handleInputChange("currentStaff", e.target.value)}
-                    className="w-full px-4 sm:px-5 py-3.5 sm:py-4 rounded-xl bg-black/[0.01] border border-black/10 focus:border-primary/50 text-heading-custom font-inter text-xs sm:text-sm focus:outline-none focus:ring-1 focus:ring-primary/30 bg-surface-card font-medium"
+                    className="ad-select"
                   >
-                    <option value="" disabled className="text-muted-custom">Select Scale</option>
+                    <option value="" disabled>Select Scale</option>
                     <option value="1-10">1 - 10 employees</option>
                     <option value="11-50">11 - 50 employees</option>
                     <option value="51-200">51 - 200 employees</option>
                     <option value="200+">200+ Enterprise employees</option>
                   </select>
-                  {errors.currentStaff && (
-                    <p className="text-xs text-rose-600 font-medium font-inter">{errors.currentStaff}</p>
-                  )}
+                  {errors.currentStaff && <p className="ad-error-text">{errors.currentStaff}</p>}
                 </div>
 
-                <div className="pt-3 sm:pt-4 flex items-center justify-between gap-3">
-                  <button
-                    type="button"
-                    onClick={prevStep}
-                    className="px-4 py-2.5 text-xs font-semibold text-body-custom hover:text-heading-custom flex items-center gap-1"
-                  >
+                <div className="ad-actions">
+                  <button type="button" onClick={prevStep} className="ad-btn-back">
                     <ChevronLeft className="w-4 h-4" />
                     <span>Back</span>
                   </button>
-
-                  <button
-                    onClick={nextStep}
-                    className="w-full sm:w-auto px-6 py-3.5 text-xs sm:text-sm font-semibold text-white bg-slate-900 rounded-full hover:bg-slate-800 flex items-center justify-center gap-1.5 transition-all duration-200 btn-glow shadow-md"
-                  >
+                  <button onClick={nextStep} className="ad-btn-next">
                     <span>Continue</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
@@ -341,91 +323,67 @@ export default function AuditPage() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -15 }}
                 transition={{ duration: 0.25 }}
-                className="space-y-5 sm:space-y-6"
               >
-                <h3 className="font-space text-lg sm:text-xl font-bold text-heading-custom mb-2">
-                  Coordinates & Dispatch Instructions
-                </h3>
+                <h3 className="ad-card-h3">Coordinates &amp; Dispatch Instructions</h3>
 
-                {/* Monthly Ad spend */}
-                <div className="space-y-1.5 sm:space-y-2">
-                  <label className="block text-[11px] sm:text-xs font-semibold text-body-custom uppercase font-space">
-                    Monthly Advertising & Marketing Spend *
-                  </label>
+                {/* Monthly Ad Spend */}
+                <div className="ad-form-group">
+                  <label className="ad-label">Monthly Advertising &amp; Marketing Spend *</label>
                   <select
                     value={formData.adSpend}
                     onChange={(e) => handleInputChange("adSpend", e.target.value)}
-                    className="w-full px-4 sm:px-5 py-3.5 sm:py-4 rounded-xl bg-black/[0.01] border border-black/10 focus:border-primary/50 text-heading-custom font-inter text-xs sm:text-sm focus:outline-none focus:ring-1 focus:ring-primary/30 bg-surface-card font-medium"
+                    className="ad-select"
                   >
-                    <option value="" disabled className="text-muted-custom">Select Range</option>
+                    <option value="" disabled>Select Range</option>
                     <option value="Under $1,000">Under $1,000 / mo</option>
                     <option value="$1,000 - $5,000">$1,000 - $5,000 / mo</option>
                     <option value="$5,000 - $20,000">$5,000 - $20,000 / mo</option>
                     <option value="$20,000+">$20,000+ / mo</option>
                   </select>
-                  {errors.adSpend && (
-                    <p className="text-xs text-rose-600 font-medium font-inter">{errors.adSpend}</p>
-                  )}
+                  {errors.adSpend && <p className="ad-error-text">{errors.adSpend}</p>}
                 </div>
 
                 {/* Business Email */}
-                <div className="space-y-1.5 sm:space-y-2">
-                  <label className="block text-[11px] sm:text-xs font-semibold text-body-custom uppercase font-space">
-                    Business Email Address *
-                  </label>
+                <div className="ad-form-group">
+                  <label className="ad-label">Business Email Address *</label>
                   <input
                     type="email"
                     placeholder="you@company.com"
                     value={formData.email}
                     onChange={(e) => handleInputChange("email", e.target.value)}
-                    className="w-full px-4 sm:px-5 py-3.5 sm:py-4 rounded-xl bg-black/[0.01] border border-black/10 focus:border-primary/50 text-heading-custom font-inter text-xs sm:text-sm focus:outline-none focus:ring-1 focus:ring-primary/30 font-medium"
+                    className="ad-input"
                   />
-                  {errors.email && (
-                    <p className="text-xs text-rose-600 font-medium font-inter">{errors.email}</p>
-                  )}
+                  {errors.email && <p className="ad-error-text">{errors.email}</p>}
                 </div>
 
-                {/* Phone / WhatsApp */}
-                <div className="space-y-1.5 sm:space-y-2">
-                  <label className="block text-[11px] sm:text-xs font-semibold text-body-custom uppercase font-space">
-                    WhatsApp / Phone Number *
-                  </label>
+                {/* Phone */}
+                <div className="ad-form-group">
+                  <label className="ad-label">WhatsApp / Phone Number *</label>
                   <input
                     type="text"
                     placeholder="e.g. +1 555-0199"
                     value={formData.phone}
                     onChange={(e) => handleInputChange("phone", e.target.value)}
-                    className="w-full px-4 sm:px-5 py-3.5 sm:py-4 rounded-xl bg-black/[0.01] border border-black/10 focus:border-primary/50 text-heading-custom font-inter text-xs sm:text-sm focus:outline-none focus:ring-1 focus:ring-primary/30 font-medium"
+                    className="ad-input"
                   />
-                  {errors.phone && (
-                    <p className="text-xs text-rose-600 font-medium font-inter">{errors.phone}</p>
-                  )}
+                  {errors.phone && <p className="ad-error-text">{errors.phone}</p>}
                 </div>
 
-                <div className="pt-3 sm:pt-4 flex items-center justify-between gap-3">
-                  <button
-                    type="button"
-                    onClick={prevStep}
-                    className="px-4 py-2.5 text-xs font-semibold text-body-custom hover:text-heading-custom flex items-center gap-1"
-                  >
+                <div className="ad-actions">
+                  <button type="button" onClick={prevStep} className="ad-btn-back">
                     <ChevronLeft className="w-4 h-4" />
                     <span>Back</span>
                   </button>
-
-                  <button
-                    onClick={nextStep}
-                    disabled={isSubmitting}
-                    className="w-full sm:w-auto px-8 py-3.5 sm:py-4 text-xs sm:text-sm font-semibold text-slate-950 bg-secondary rounded-full hover:bg-secondary/90 flex items-center justify-center gap-2 transition-all duration-200 btn-glow shadow-md disabled:opacity-50 font-bold"
-                  >
+                  <button onClick={nextStep} disabled={isSubmitting} className="ad-btn-next">
                     {isSubmitting ? (
                       <>
-                        <div className="w-4 h-4 rounded-full border-2 border-slate-950 border-t-transparent animate-spin" />
+                        <div className="w-4 h-4 rounded-full border-2 border-white border-t-transparent animate-spin" />
                         <span>Generating Report...</span>
                       </>
                     ) : (
                       <>
                         <span>Get My Free Growth Audit</span>
-                        <Sparkles className="w-4 h-4 text-slate-950" />
+                        <Sparkles className="w-4 h-4" />
                       </>
                     )}
                   </button>
@@ -439,23 +397,21 @@ export default function AuditPage() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.4 }}
-                className="text-center py-6 sm:py-10 space-y-5 sm:space-y-6"
+                className="ad-success"
               >
-                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-secondary/15 border border-secondary/30 text-secondary flex items-center justify-center mx-auto shadow-md">
-                  <CheckCircle2 className="w-7 h-7 sm:w-8 sm:h-8 stroke-[2.5]" />
+                <div className="ad-success-icon">
+                  <CheckCircle2 className="w-8 h-8 stroke-[2.5]" />
                 </div>
-                
-                <div className="space-y-2">
-                  <h3 className="font-space text-xl sm:text-2xl font-bold text-heading-custom">
-                    Diagnostic Queue Confirmed!
-                  </h3>
-                  <p className="text-xs sm:text-sm text-body-custom/80 leading-relaxed font-inter max-w-md mx-auto font-medium">
+
+                <div>
+                  <h3 className="ad-success-h3">Diagnostic Queue Confirmed!</h3>
+                  <p className="ad-success-p" style={{ marginTop: "0.5rem" }}>
                     Thank you, <strong>{formData.companyName}</strong>. Our diagnostic system is scanning <strong>{formData.websiteUrl}</strong>. A senior strategist will review the report and send the PDF to <strong>{formData.email}</strong> within 1-2 hours.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-black/[0.02] border border-black/5 text-xs text-body-custom/85 font-inter leading-relaxed max-w-md mx-auto text-left flex items-start gap-2.5 font-medium">
-                  <Terminal className="w-4 h-4 text-secondary shrink-0 mt-0.5" />
+                <div className="ad-success-note">
+                  <Terminal className="w-4 h-4 text-cyan-600 shrink-0 mt-0.5" />
                   <div>
                     <strong>Next Steps</strong>: Please check your email for instant calendar invites to discuss recovery roadmap milestones.
                   </div>
@@ -465,7 +421,6 @@ export default function AuditPage() {
           </AnimatePresence>
 
         </div>
-
       </div>
     </main>
   );

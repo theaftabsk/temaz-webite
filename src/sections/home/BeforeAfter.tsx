@@ -1,180 +1,281 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence, Variants } from "framer-motion";
-import { X, Check, Sparkles, TrendingUp, AlertTriangle } from "lucide-react";
+import { motion, Variants } from "framer-motion";
+import {
+  X,
+  Check,
+  Zap,
+  ArrowRight,
+  ArrowUpRight,
+  TrendingDown,
+  TrendingUp,
+  BadgeAlert,
+  Sparkles,
+  Layers,
+  Rocket,
+} from "lucide-react";
 import { beforeAfterContent } from "@/data/homeContent";
+import Link from "next/link";
 import "./before-after.css";
 
 export default function BeforeAfter() {
-  const [activeTab, setActiveTab] = useState<"side-by-side" | "before" | "after">("side-by-side");
+  const [hoveredBefore, setHoveredBefore] = useState<number | null>(null);
+  const [hoveredAfter, setHoveredAfter] = useState<number | null>(null);
 
-  const listContainerVariants: Variants = {
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.08, delayChildren: 0.1 }
-    }
+    visible: { opacity: 1, transition: { staggerChildren: 0.07, delayChildren: 0.05 } },
   };
 
-  const listItemVariants: Variants = {
-    hidden: { opacity: 0, x: -15 },
-    visible: {
-      opacity: 1,
-      x: 0,
-      transition: { type: "spring", stiffness: 120, damping: 14 }
-    }
+  const rowVariants: Variants = {
+    hidden: { opacity: 0, y: 16 },
+    visible: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 110, damping: 14 } },
   };
+
+  const beforeItems = beforeAfterContent.before.items;
+  const afterItems = beforeAfterContent.after.items;
 
   return (
-    <section className="before-after-section">
-      {/* Background radial spotlights */}
-      <div className="absolute top-1/4 left-1/4 w-[350px] sm:w-[450px] h-[350px] sm:h-[450px] rounded-full bg-danger/5 filter blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-[350px] sm:w-[450px] h-[350px] sm:h-[450px] rounded-full bg-primary/5 filter blur-[120px] pointer-events-none" />
+    <section className="ba-section" id="comparison">
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-        
-        {/* Header */}
+      {/* ── Decorative blobs ── */}
+      <div className="ba-blob ba-blob-red" />
+      <div className="ba-blob ba-blob-blue" />
+      <div className="ba-blob ba-blob-teal" />
+
+      <div className="ba-container">
+
+        {/* ══════════════ SECTION HEADER ══════════════ */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          className="ba-header"
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center max-w-3xl mx-auto mb-10 sm:mb-16 space-y-3 sm:space-y-4"
+          transition={{ duration: 0.65 }}
         >
-          <span className="text-xs sm:text-[13px] uppercase tracking-widest text-primary font-extrabold font-space block">
-            {beforeAfterContent.heading}
-          </span>
-          <h2 className="font-space text-2xl sm:text-4xl md:text-5xl font-extrabold text-heading-custom leading-tight">
-            We Don't Sell Marketing. <br className="hidden sm:inline" />
-            <span className="text-primary font-extrabold">We Create Business Transformation.</span>
+          <div className="ba-eyebrow">
+            <Zap className="ba-eyebrow-icon" />
+            <span>{beforeAfterContent.heading}</span>
+          </div>
+
+          <h2 className="ba-headline">
+            <span className="ba-headline-dark">{beforeAfterContent.headline1}</span>
+            <span className="ba-headline-gradient">{beforeAfterContent.headline2}</span>
           </h2>
+
+          <p className="ba-subheading">{beforeAfterContent.subheading}</p>
         </motion.div>
 
-        {/* Tab Controls for Responsive Views */}
-        <div className="before-after-tab-wrapper">
-          <div className="before-after-tab-container">
-            {[
-              { id: "side-by-side", label: "Comparison" },
-              { id: "before", label: "Before TEAMZ" },
-              { id: "after", label: "After TEAMZ" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id as any)}
-                className={`before-after-tab-btn ${activeTab === tab.id ? "active" : ""}`}
-              >
-                {tab.label}
-              </button>
-            ))}
+        {/* ══════════════ COMPARISON GRID ══════════════ */}
+        <div className="ba-grid">
+
+          {/* ── BEFORE panel ── */}
+          <motion.div
+            className="ba-panel ba-panel-before"
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.55 }}
+          >
+            {/* Panel top bar */}
+            <div className="ba-panel-topbar">
+              <div className="ba-panel-label before-label">
+                <div className="ba-panel-icon-ring before-ring">
+                  <BadgeAlert className="w-5 h-5" />
+                </div>
+                <div>
+                  <span className="ba-panel-title">{beforeAfterContent.before.title}</span>
+                  <span className="ba-panel-status before-status">{beforeAfterContent.before.statusText}</span>
+                </div>
+              </div>
+              <div className="ba-badge before-badge">
+                <TrendingDown className="w-3 h-3" />
+                <span>{beforeAfterContent.before.badge}</span>
+              </div>
+            </div>
+
+            {/* List */}
+            <motion.ul
+              variants={containerVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              className="ba-list"
+            >
+              {beforeItems.map((item, idx) => {
+                const title = typeof item === "string" ? item : item.title;
+                const sub   = typeof item === "object" ? item.subtitle : null;
+                const tag   = typeof item === "object" ? item.tag : null;
+                const active = hoveredBefore === idx;
+                return (
+                  <motion.li
+                    key={idx}
+                    variants={rowVariants}
+                    className={`ba-row before-row ${active ? "row-active" : ""}`}
+                    onMouseEnter={() => setHoveredBefore(idx)}
+                    onMouseLeave={() => setHoveredBefore(null)}
+                  >
+                    <div className="ba-row-icon before-icon">
+                      <X className="w-3.5 h-3.5 stroke-[3]" />
+                    </div>
+                    <div className="ba-row-body">
+                      <div className="ba-row-top">
+                        <span className="ba-row-title before-title">{title}</span>
+                        {tag && <span className="ba-tag before-tag">{tag}</span>}
+                      </div>
+                      {sub && <p className="ba-row-sub">{sub}</p>}
+                    </div>
+                  </motion.li>
+                );
+              })}
+            </motion.ul>
+          </motion.div>
+
+          {/* ── SHIFT connector ── */}
+          <div className="ba-shift-col">
+            <div className="ba-shift-line ba-shift-line-top" />
+            <div className="ba-shift-node">
+              <div className="ba-shift-pulse" />
+              <div className="ba-shift-core">
+                <ArrowRight className="w-5 h-5 text-blue-600" />
+              </div>
+              <span className="ba-shift-label">THE SHIFT</span>
+            </div>
+            <div className="ba-shift-line ba-shift-line-bottom" />
           </div>
+
+          {/* ── AFTER panel ── */}
+          <motion.div
+            className="ba-panel ba-panel-after"
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.55 }}
+          >
+            {/* Glow orbs inside panel */}
+            <div className="ba-after-orb orb-1" />
+            <div className="ba-after-orb orb-2" />
+
+            {/* Panel top bar */}
+            <div className="ba-panel-topbar" style={{ position: "relative", zIndex: 2 }}>
+              <div className="ba-panel-label after-label">
+                <div className="ba-panel-icon-ring after-ring">
+                  <Sparkles className="w-5 h-5" />
+                </div>
+                <div>
+                  <span className="ba-panel-title after-panel-title">{beforeAfterContent.after.title}</span>
+                  <span className="ba-panel-status after-status">{beforeAfterContent.after.statusText}</span>
+                </div>
+              </div>
+              <div className="ba-badge after-badge">
+                <TrendingUp className="w-3 h-3" />
+                <span>{beforeAfterContent.after.badge}</span>
+              </div>
+            </div>
+
+            {/* List */}
+            <motion.ul
+              variants={containerVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              className="ba-list"
+              style={{ position: "relative", zIndex: 2 }}
+            >
+              {afterItems.map((item, idx) => {
+                const title = typeof item === "string" ? item : item.title;
+                const sub   = typeof item === "object" ? item.subtitle : null;
+                const tag   = typeof item === "object" ? item.tag : null;
+                const active = hoveredAfter === idx;
+                return (
+                  <motion.li
+                    key={idx}
+                    variants={rowVariants}
+                    className={`ba-row after-row ${active ? "row-active-after" : ""}`}
+                    onMouseEnter={() => setHoveredAfter(idx)}
+                    onMouseLeave={() => setHoveredAfter(null)}
+                  >
+                    <div className="ba-row-icon after-icon">
+                      <Check className="w-3.5 h-3.5 stroke-[3]" />
+                    </div>
+                    <div className="ba-row-body">
+                      <div className="ba-row-top">
+                        <span className="ba-row-title after-title">{title}</span>
+                        {tag && <span className="ba-tag after-tag">{tag}</span>}
+                      </div>
+                      {sub && <p className="ba-row-sub after-sub">{sub}</p>}
+                    </div>
+                  </motion.li>
+                );
+              })}
+            </motion.ul>
+          </motion.div>
+
         </div>
 
-        {/* Grid Panels */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-stretch">
-          
-          {/* Before TEAMZ Panel */}
-          <AnimatePresence mode="wait">
-            {(activeTab === "side-by-side" || activeTab === "before") && (
-              <motion.div
-                key="before-panel"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 20 }}
-                transition={{ duration: 0.35 }}
-                className={`before-card-panel ${
-                  activeTab === "before" ? "col-span-1 lg:col-span-2 max-w-3xl mx-auto w-full" : ""
-                }`}
-              >
-                <div className="flex items-center justify-between gap-4 mb-6 sm:mb-8">
-                  <h3 className="font-space text-xl sm:text-2xl font-bold text-heading-custom flex items-center gap-2.5">
-                    <AlertTriangle className="w-5 h-5 text-rose-500 shrink-0" />
-                    <span>{beforeAfterContent.before.title}</span>
-                  </h3>
-                  <span className="text-[10px] sm:text-xs font-bold font-space uppercase tracking-wider text-rose-600 bg-rose-500/10 border border-rose-500/20 px-2.5 sm:px-3 py-1 rounded-full shrink-0">
-                    Legacy Pain
-                  </span>
-                </div>
-                
-                <motion.ul
-                  variants={listContainerVariants}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                  className="space-y-2 sm:space-y-3"
-                >
-                  {beforeAfterContent.before.items.map((item, idx) => (
-                    <motion.li
-                      key={idx}
-                      variants={listItemVariants}
-                      whileHover={{ x: 6, transition: { duration: 0.2 } }}
-                      className="shift-item-row cursor-default"
-                    >
-                      <div className="w-6 h-6 rounded-full bg-rose-500/10 flex items-center justify-center text-rose-600 shrink-0 mt-0.5 group-hover:scale-110 transition-transform">
-                        <X className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.5]" />
-                      </div>
-                      <span className="font-inter text-body-custom/90 text-sm sm:text-[16px] leading-relaxed font-medium">
-                        {item}
-                      </span>
-                    </motion.li>
-                  ))}
-                </motion.ul>
-              </motion.div>
-            )}
-          </AnimatePresence>
+        {/* ══════════════ IMPACT STATS ROW ══════════════ */}
+        <motion.div
+          className="ba-stats-row"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.15 }}
+        >
+          {[
+            { Icon: Layers,  color: "blue",   title: "Integrated Growth Engine", sub: "Zero agency fragmentation" },
+            { Icon: Zap,     color: "indigo",  title: "AI-Driven Automation",     sub: "24/7 lead nurturing pipeline" },
+            { Icon: Rocket,  color: "cyan",    title: "Predictable ROI",          sub: "Scalable & measurable results" },
+          ].map(({ Icon, color, title, sub }) => (
+            <div key={title} className={`ba-stat-card stat-${color}`}>
+              <div className={`ba-stat-icon stat-icon-${color}`}>
+                <Icon className="w-4 h-4" />
+              </div>
+              <div>
+                <h4 className="ba-stat-title">{title}</h4>
+                <p className="ba-stat-sub">{sub}</p>
+              </div>
+            </div>
+          ))}
+        </motion.div>
 
-          {/* After TEAMZ Panel */}
-          <AnimatePresence mode="wait">
-            {(activeTab === "side-by-side" || activeTab === "after") && (
-              <motion.div
-                key="after-panel"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 0 }}
-                transition={{ duration: 0.35 }}
-                className={`after-card-panel ${
-                  activeTab === "after" ? "col-span-1 lg:col-span-2 max-w-3xl mx-auto w-full" : ""
-                }`}
-              >
-                <div className="flex items-center justify-between gap-4 mb-6 sm:mb-8">
-                  <h3 className="font-space text-xl sm:text-2xl font-bold text-heading-custom flex items-center gap-2.5">
-                    <TrendingUp className="w-5 h-5 text-secondary shrink-0" />
-                    <span>{beforeAfterContent.after.title}</span>
-                  </h3>
-                  <span className="text-[10px] sm:text-xs font-extrabold font-space uppercase tracking-wider text-secondary bg-secondary/10 border border-secondary/25 px-2.5 sm:px-3 py-1 rounded-full flex items-center gap-1 shrink-0">
-                    <Sparkles className="w-3 h-3 shrink-0" />
-                    <span>Transformed</span>
-                  </span>
-                </div>
+        {/* ══════════════ CTA BANNER ══════════════ */}
+        <motion.div
+          className="ba-cta-banner"
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.55, delay: 0.2 }}
+        >
+          {/* Top shimmer line */}
+          <div className="ba-cta-shimmer" />
 
-                <motion.ul
-                  variants={listContainerVariants}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                  className="space-y-2 sm:space-y-3"
-                >
-                  {beforeAfterContent.after.items.map((item, idx) => (
-                    <motion.li
-                      key={idx}
-                      variants={listItemVariants}
-                      whileHover={{ x: 6, transition: { duration: 0.2 } }}
-                      className="shift-item-row cursor-default"
-                    >
-                      <div className="w-6 h-6 rounded-full bg-secondary/15 flex items-center justify-center text-secondary shrink-0 mt-0.5 group-hover:scale-110 transition-transform">
-                        <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[3]" />
-                      </div>
-                      <span className="font-inter text-heading-custom font-bold text-sm sm:text-[16px] leading-relaxed">
-                        {item}
-                      </span>
-                    </motion.li>
-                  ))}
-                </motion.ul>
-              </motion.div>
-            )}
-          </AnimatePresence>
+          {/* Glow blobs inside CTA */}
+          <div className="ba-cta-glow glow-a" />
+          <div className="ba-cta-glow glow-b" />
 
-        </div>
+          <div className="ba-cta-inner">
+            <div className="ba-cta-text">
+              <h3 className="ba-cta-headline">
+                {beforeAfterContent.ctaText || "Ready to shift your business to the next level?"}
+              </h3>
+              <p className="ba-cta-sub">
+                Stop wasting money on fragmented agencies. Build a unified digital growth engine today.
+              </p>
+            </div>
+
+            <div className="ba-cta-actions">
+              <Link href="/contact" className="ba-btn-primary">
+                <span>{beforeAfterContent.ctaPrimary || "Book Your Strategy Session"}</span>
+                <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+              </Link>
+              <Link href="#audit" className="ba-btn-secondary">
+                <span>{beforeAfterContent.ctaSecondary || "Get Growth Audit"}</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </motion.div>
 
       </div>
     </section>

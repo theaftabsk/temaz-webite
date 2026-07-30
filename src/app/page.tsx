@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import Hero from "@/sections/home/Hero";
 import TrustedBy from "@/sections/home/TrustedBy";
 import Problem from "@/sections/home/Problem";
@@ -15,24 +15,54 @@ import AuditTeaser from "@/sections/home/AuditTeaser";
 import FinalCTA from "@/sections/home/FinalCTA";
 
 export default function HomePage() {
+  // Global cursor glow (Stripe/GOODLIFE style)
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      document.documentElement.style.setProperty("--mouse-x", `${e.clientX}px`);
+      document.documentElement.style.setProperty("--mouse-y", `${e.clientY}px`);
+    };
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
+
+  // Scroll-reveal IntersectionObserver — all 4 variants
+  useEffect(() => {
+    const els = document.querySelectorAll(
+      ".scroll-reveal, .scroll-reveal-scale, .scroll-reveal-left, .scroll-reveal-right"
+    );
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.07, rootMargin: "0px 0px -50px 0px" }
+    );
+    els.forEach((el) => obs.observe(el));
+    return () => obs.disconnect();
+  }, []);
+
   return (
-    <main className="relative bg-background-custom text-white overflow-hidden">
-      {/* Dynamic scrolling content grid background */}
-      <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none z-0" />
-      
-      {/* Page Sections */}
-      <Hero />
-      <TrustedBy />
-      <Problem />
-      <BeforeAfter />
-      <FrameworkTimeline />
-      <ServicesTeaser />
-      <IndustriesTeaser />
-      <WhyTeamz />
-      <Numbers />
-      <CaseTeaser />
-      <AuditTeaser />
-      <FinalCTA />
-    </main>
+    <>
+      {/* Stripe-style cursor glow */}
+      <div className="cursor-glow-element" />
+
+      <main>
+        <Hero />
+        <Problem />        {/* 2nd — The Reality */}
+        <Numbers />        {/* 3rd — Stats + Feature Cards */}
+        <TrustedBy />
+        <BeforeAfter />
+        <FrameworkTimeline />
+        <ServicesTeaser />
+        <IndustriesTeaser />
+        <WhyTeamz />
+        <CaseTeaser />
+        <AuditTeaser />
+        <FinalCTA />
+      </main>
+    </>
   );
 }

@@ -36,29 +36,38 @@ export const problemContent = {
 
 export const beforeAfterContent = {
   heading: "The TEAMZ Shift",
-  subheading: "We Don't Sell Marketing. We Create Business Transformation.",
+  headline1: "We Don't Sell Marketing.",
+  headline2: "We Create Business Transformation.",
+  subheading: "Compare traditional agency fragmentation with the unified TEAMZ digital growth engine.",
+  ctaText: "Ready to shift your business to the next level?",
+  ctaPrimary: "Book Your Strategy Session",
+  ctaSecondary: "Get Growth Audit",
   before: {
     title: "Business Before TEAMZ",
+    badge: "Legacy Pain",
+    statusText: "Fragmented & Costly",
     items: [
-      "Random Social Media Posts",
-      "Poor Website & UI/UX Experience",
-      "Low Lead Generation",
-      "Weak Brand Positioning",
-      "Expensive & Ineffective Advertising",
-      "No Integrated Marketing System",
-      "Low Sales Conversion"
+      { title: "Random Social Media Posts", subtitle: "No clear strategy or consistent message", tag: "No Strategy" },
+      { title: "Poor Website & UI/UX Experience", subtitle: "High bounce rates and lost visitors", tag: "High Drop-off" },
+      { title: "Low Lead Generation", subtitle: "Unpredictable pipeline & dry periods", tag: "Unpredictable" },
+      { title: "Weak Brand Positioning", subtitle: "Blending in with low-cost competitors", tag: "Low Trust" },
+      { title: "Expensive & Ineffective Advertising", subtitle: "Wasted ad budget with little return", tag: "Wasted Budget" },
+      { title: "No Integrated Marketing System", subtitle: "Disconnected tools and isolated efforts", tag: "Fragmented" },
+      { title: "Low Sales Conversion", subtitle: "Stagnant revenue & customer churn", tag: "Stagnant" }
     ]
   },
   after: {
     title: "Business After TEAMZ",
+    badge: "Transformed",
+    statusText: "Unified & High-Growth",
     items: [
-      "Strong & Credible Brand Positioning",
-      "High-Converting, Modern Website",
-      "Predictable & Consistent Lead Generation",
-      "AI-Powered Target Marketing",
-      "Automated Customer Journeys",
-      "Elevated Customer Experience",
-      "Sustainable & Scalable Business Growth"
+      { title: "Strong & Credible Brand Positioning", subtitle: "Recognised as an industry leader", tag: "Authority" },
+      { title: "High-Converting, Modern Website", subtitle: "Optimised UI/UX that converts visitors", tag: "High ROI" },
+      { title: "Predictable & Consistent Lead Generation", subtitle: "Automated pipeline delivers qualified leads", tag: "Consistent" },
+      { title: "AI-Powered Target Marketing", subtitle: "Precision audience targeting & messaging", tag: "Smart Reach" },
+      { title: "Automated Customer Journeys", subtitle: "Nurturing leads on autopilot 24/7", tag: "24/7 Engine" },
+      { title: "Elevated Customer Experience", subtitle: "Delighting buyers & driving retention", tag: "High LTV" },
+      { title: "Sustainable & Scalable Business Growth", subtitle: "Compounding revenue month over month", tag: "Scalable" }
     ]
   }
 };

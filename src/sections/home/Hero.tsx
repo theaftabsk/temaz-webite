@@ -1,89 +1,147 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Sparkles, ChevronRight, Trophy } from "lucide-react";
-import { motion } from "framer-motion";
-import { heroContent } from "@/data/homeContent";
+import { heroContent, trustContent } from "@/data/homeContent";
 import "./hero.css";
 
+// ── Animated Counter (same as GOODLIFE) ──
+const Counter: React.FC<{ target: string }> = ({ target }) => {
+  const [value, setValue] = useState("0");
+  const ref = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { animate(); observer.disconnect(); }
+      });
+    }, { threshold: 0.25 });
+    observer.observe(el);
+
+    function animate() {
+      const hasPlus = target.includes("+");
+      const hasPct  = target.includes("%");
+      const targetVal = parseFloat(target.replace(/[^0-9.]/g, ""));
+      if (isNaN(targetVal)) { setValue(target); return; }
+      const duration = 1800;
+      const start = performance.now();
+      function tick(now: number) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const ease = 1 - Math.pow(1 - progress, 3);
+        const current = Math.floor(ease * targetVal);
+        setValue(current + (hasPct ? "%" : "") + (hasPlus ? "+" : ""));
+        if (progress < 1) requestAnimationFrame(tick);
+        else setValue(target);
+      }
+      requestAnimationFrame(tick);
+    }
+    return () => observer.disconnect();
+  }, [target]);
+
+  return <span ref={ref}>{value}</span>;
+};
+
+// Rotating words
+const words = [
+  "We Build Businesses.",
+  "We Drive Growth.",
+  "We Engineer Results.",
+  "We Scale Brands.",
+];
+
 export default function Hero() {
+  const [wordIdx, setWordIdx] = useState(0);
+  const [wordClass, setWordClass] = useState("");
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setWordClass("exit");
+      setTimeout(() => {
+        setWordIdx((p) => (p + 1) % words.length);
+        setWordClass("enter");
+        setTimeout(() => setWordClass(""), 50);
+      }, 400);
+    }, 3200);
+    return () => clearInterval(interval);
+  }, []);
+
+  const stats = [
+    { value: "200+", label: "Businesses Scaled" },
+    { value: "3x",   label: "Avg. Revenue Growth" },
+    { value: "98%",  label: "Client Satisfaction" },
+    { value: "5+",   label: "Years Experience" },
+  ];
+
   return (
-    <section className="teamz-hero-container">
-      {/* Dynamic scrolling content grid background */}
-      <div className="teamz-hero-grid" />
-      
-      {/* Background glow blobs */}
-      <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-primary/20 filter blur-[150px] animate-pulse-glow pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-[400px] h-[400px] rounded-full bg-accent/15 filter blur-[120px] animate-pulse-glow pointer-events-none" style={{ animationDelay: "1.5s" }} />
+    <>
+      {/* Hero */}
+      <section className="teamz-hero" id="hero-home">
+        {/* Floating orb blobs */}
+        <div className="hero-orb hero-orb-1" />
+        <div className="hero-orb hero-orb-2" />
+        <div className="hero-orb hero-orb-3" />
+        <div className="hero-orb hero-orb-4" />
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10 text-center">
-        {/* Badge */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="hero-badge-container"
-        >
-          <Sparkles className="w-4 h-4 text-secondary animate-bounce" />
-          <span className="text-[13px] md:text-[14px] font-semibold text-white tracking-wide uppercase font-inter">
-            {heroContent.badge}
-          </span>
-        </motion.div>
+        <div className="hero-inner">
+          {/* Announcement Banner */}
+          <div className="hero-banner">
+            <div className="hero-banner-content">
+              <p className="hero-banner-text">
+                <span className="hero-banner-bold">India's #1 Digital Growth Partner.</span>{" "}
+                Engineering ambitious businesses through strategy, branding &amp; AI-powered marketing.
+              </p>
+            </div>
+            <Link href="/contact" className="hero-banner-arrow" aria-label="Book session">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </Link>
+          </div>
 
-        {/* Headlines */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1 }}
-          className="space-y-4 max-w-5xl mx-auto"
-        >
-          <h1 className="font-space text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-none">
-            We Don't Build Campaigns. <br />
-            <span className="hero-headline-gradient">We Build Businesses.</span>
+          {/* Headline */}
+          <h1 className="hero-title">
+            We Don&apos;t Build Campaigns.<br />
+            <span id="typewriter-word" className={wordClass}>{words[wordIdx]}</span>
           </h1>
-        </motion.div>
 
-        {/* Subtitle */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="hero-subtext"
-        >
-          {heroContent.subheading}
-        </motion.p>
+          {/* Subtitle */}
+          <p className="hero-description">
+            {heroContent.subheading}
+          </p>
 
-        {/* Action Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
-        >
-          <Link href="/contact" className="hero-btn-primary btn-glow">
-            <span>{heroContent.primaryCTA}</span>
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-200" />
-          </Link>
-          <Link href="#problem" className="hero-btn-secondary">
-            <span>{heroContent.secondaryCTA}</span>
-            <ChevronRight className="w-4 h-4" />
-          </Link>
-        </motion.div>
+          {/* CTA Buttons */}
+          <div className="hero-actions">
+            <Link href="/contact" className="hero-cta-btn">
+              {heroContent.primaryCTA}
+              <span className="hero-cta-arrow">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </span>
+            </Link>
+            <Link href="#problem" className="hero-play-btn">
+              <span className="hero-play-icon">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+              </span>
+              See Client Results
+            </Link>
+          </div>
+        </div>
 
-        {/* Micro positioning claim banner */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 0.95 }}
-          transition={{ duration: 1.5, delay: 0.6 }}
-          className="mt-12 sm:mt-16 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-slate-900/90 border border-slate-700/60 shadow-xl"
-        >
-          <Trophy className="w-4 h-4 text-amber-400 shrink-0" />
-          <span className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-100 font-sans">
-            A digital growth engine — <span className="text-amber-400">not a to-do list of marketing tasks</span>
-          </span>
-        </motion.div>
-      </div>
-    </section>
+        {/* Services marquee strip (like GOODLIFE logo strip) */}
+        <div className="hero-logo-strip">
+          <div className="logo-marquee-wrap">
+            <div className="logo-marquee-track">
+              {[...trustContent.services, ...trustContent.services].map((s, i) => (
+                <span key={i} className="hero-logo-item">{s}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

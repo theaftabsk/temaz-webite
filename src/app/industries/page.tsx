@@ -2,182 +2,220 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Rocket, Store, Factory, Stethoscope, GraduationCap, Building2, ShoppingBag, Briefcase, ChevronRight, XCircle, CheckCircle, ArrowRight, Activity, Zap, Check } from "lucide-react";
-import { industriesContent, IndustryDetail } from "@/data/industriesContent";
+import {
+  Rocket, Store, Factory, Stethoscope, GraduationCap,
+  Building2, ShoppingBag, Briefcase,
+  ChevronRight, XCircle, Check, ArrowRight, Zap, Activity,
+} from "lucide-react";
+import { industriesContent } from "@/data/industriesContent";
 import Link from "next/link";
+import "./industries.css";
 
-const iconMap: Record<string, React.ComponentType<any>> = {
-  Rocket: Rocket,
-  Store: Store,
-  Factory: Factory,
-  Stethoscope: Stethoscope,
-  GraduationCap: GraduationCap,
-  Building2: Building2,
-  ShoppingBag: ShoppingBag,
-  Briefcase: Briefcase,
+const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
+  Rocket, Store, Factory, Stethoscope, GraduationCap,
+  Building2, ShoppingBag, Briefcase,
 };
 
 export default function IndustriesPage() {
   const [activeTab, setActiveTab] = useState(0);
-  const activeIndustry = industriesContent[activeTab];
-  const ActiveIcon = iconMap[activeIndustry.icon] || Briefcase;
+  const ind = industriesContent[activeTab];
+  const ActiveIcon = iconMap[ind.icon] || Briefcase;
 
   return (
-    <main className="relative bg-background-custom text-body-custom pt-28 sm:pt-32 pb-16 sm:pb-24 overflow-hidden min-h-screen">
-      {/* Background spotlights */}
-      <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[500px] h-[320px] sm:h-[500px] rounded-full bg-primary/5 filter blur-[120px] sm:blur-[150px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-[280px] sm:w-[400px] h-[280px] sm:h-[400px] rounded-full bg-secondary/5 filter blur-[100px] sm:blur-[120px] pointer-events-none" />
+    <main className="ind-page">
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-        
-        {/* Page Header */}
-        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-16 space-y-3 sm:space-y-4">
-          <span className="text-[11px] sm:text-[13px] uppercase tracking-widest text-secondary font-extrabold font-space flex items-center justify-center gap-1.5">
-            <Activity className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-secondary" />
-            NICHE SOLUTIONS DIRECTORY
-          </span>
-          <h1 className="font-space text-2xl sm:text-5xl md:text-6xl font-extrabold text-heading-custom leading-tight">
-            Vertical Growth <span className="text-primary">Frameworks</span>
-          </h1>
-          <p className="text-xs sm:text-lg text-body-custom/80 leading-relaxed font-inter font-medium px-2 sm:px-0">
-            We don't believe in one-size-fits-all marketing. Our team designs architectures aligned with your specific business parameters.
-          </p>
+      {/* ══════════════════ HERO ══════════════════ */}
+      <section className="ind-hero">
+        <div className="ind-hero-orb ind-hero-orb-1" />
+        <div className="ind-hero-orb ind-hero-orb-2" />
+
+        <div className="ind-hero-inner">
+          <motion.div
+            className="ind-hero-eyebrow"
+            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
+          >
+            <Activity className="w-3.5 h-3.5" />
+            Niche Solutions Directory
+          </motion.div>
+
+          <motion.h1
+            className="ind-hero-h1"
+            initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.08 }}
+          >
+            Vertical Growth <span>Frameworks</span>
+          </motion.h1>
+
+          <motion.p
+            className="ind-hero-sub"
+            initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.15 }}
+          >
+            We don&apos;t believe in one-size-fits-all marketing. Our team designs architectures
+            aligned with your specific business vertical.
+          </motion.p>
+
+          <motion.div
+            className="ind-hero-stats"
+            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.22 }}
+          >
+            <div className="ind-hero-stat"><div className="ind-hero-stat-dot" /><span>8 Verticals</span></div>
+            <div className="ind-hero-stat-sep" />
+            <div className="ind-hero-stat"><div className="ind-hero-stat-dot" /><span>Industry-Specific Blueprints</span></div>
+            <div className="ind-hero-stat-sep" />
+            <div className="ind-hero-stat"><div className="ind-hero-stat-dot" /><span>Proven ROI Frameworks</span></div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ══════════════════ BODY ══════════════════ */}
+      <div className="ind-body">
+
+        {/* Mobile Pills */}
+        <div className="ind-mobile-pills">
+          {industriesContent.map((item, idx) => {
+            const Ic = iconMap[item.icon] || Briefcase;
+            return (
+              <button
+                key={item.slug}
+                className={`ind-mobile-pill ${activeTab === idx ? "active" : ""}`}
+                onClick={() => setActiveTab(idx)}
+              >
+                <Ic className="w-3.5 h-3.5" />
+                {item.title}
+              </button>
+            );
+          })}
         </div>
 
-        {/* Sidebar menu grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-start">
-          
-          {/* Left vertical listing (Horizontal Scroll Pills on Mobile, Vertical List on Desktop) */}
-          <div className="lg:col-span-4 space-y-2 sm:space-y-3">
-            <p className="text-[11px] sm:text-xs uppercase tracking-widest text-muted-custom font-extrabold font-space px-1 sm:px-4 mb-2 sm:mb-4">
-              Select Vertical Domain
-            </p>
-            <div className="flex flex-row lg:flex-col gap-2 overflow-x-auto pb-2 lg:pb-0 scrollbar-none max-w-full">
-              {industriesContent.map((ind, idx) => {
-                const Icon = iconMap[ind.icon] || Briefcase;
-                const isSelected = activeTab === idx;
+        {/* Dashboard */}
+        <div className="ind-dashboard">
 
-                return (
-                  <button
-                    key={ind.slug}
-                    onClick={() => setActiveTab(idx)}
-                    className={`p-2.5 sm:p-4 rounded-xl sm:rounded-2xl text-left font-space flex items-center justify-between shrink-0 lg:shrink whitespace-nowrap lg:whitespace-normal transition-all duration-300 w-auto lg:w-full focus:outline-none ${
-                      isSelected
-                        ? "bg-slate-900 text-white shadow-lg border border-slate-800"
-                        : "bg-surface-card border border-black/5 text-heading-custom hover:bg-black/[0.03]"
-                    }`}
-                  >
-                    <div className="flex items-center gap-2.5 sm:gap-4">
-                      <div className={`w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl flex items-center justify-center shrink-0 ${
-                        isSelected ? "bg-white/10 text-secondary" : "bg-black/5 text-heading-custom"
-                      }`}>
-                        <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                      </div>
-                      <span className="font-space font-bold text-xs sm:text-[15px]">
-                        {ind.title}
-                      </span>
+          {/* LEFT SIDEBAR */}
+          <aside className="ind-sidebar">
+            <p className="ind-sidebar-label">Select Vertical</p>
+
+            {industriesContent.map((item, idx) => {
+              const Ic = iconMap[item.icon] || Briefcase;
+              const active = activeTab === idx;
+              return (
+                <button
+                  key={item.slug}
+                  className={`ind-tab-btn ${active ? "active" : ""}`}
+                  onClick={() => setActiveTab(idx)}
+                >
+                  <div className="ind-tab-left">
+                    <div className="ind-tab-icon">
+                      <Ic className="w-4 h-4" />
                     </div>
-                    <ChevronRight className={`hidden lg:block w-4 h-4 shrink-0 transition-transform ${isSelected ? "translate-x-1 text-secondary" : "text-muted-custom"}`} />
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+                    <span className="ind-tab-name">{item.title}</span>
+                  </div>
+                  <div className="ind-tab-arrow">
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </div>
+                </button>
+              );
+            })}
 
-          {/* Right vertical detailed content */}
-          <div className="lg:col-span-8">
+            {/* Sidebar CTA */}
+            <div className="ind-sidebar-cta">
+              <p className="ind-sidebar-cta-text">
+                <strong>Need a domain blueprint?</strong>
+                Get a custom strategy built for your industry vertical.
+              </p>
+              <Link href="/contact" className="ind-sidebar-cta-btn">
+                <span>Request Blueprint</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </aside>
+
+          {/* RIGHT PANEL */}
+          <div>
             <AnimatePresence mode="wait">
               <motion.div
-                key={activeIndustry.slug}
-                initial={{ opacity: 0, y: 15 }}
+                key={ind.slug}
+                className="ind-panel"
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 15 }}
-                transition={{ duration: 0.3 }}
-                className="p-5 sm:p-10 rounded-2xl sm:rounded-3xl bg-surface-card border border-black/5 shadow-xl space-y-6 sm:space-y-8"
+                exit={{ opacity: 0, y: 10 }}
+                transition={{ duration: 0.26 }}
               >
-                {/* Header info */}
-                <div className="border-b border-black/5 pb-5 sm:pb-8 space-y-2 sm:space-y-3">
-                  <div className="flex items-center gap-2.5 sm:gap-3">
-                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-secondary/15 border border-secondary/30 flex items-center justify-center text-secondary shrink-0">
-                      <ActiveIcon className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2]" />
+                {/* Dark banner header */}
+                <div className="ind-panel-banner">
+                  <div className="ind-panel-banner-glow" />
+                  <div className="ind-panel-badge">
+                    <ActiveIcon className="w-3.5 h-3.5" />
+                    Vertical Overview
+                  </div>
+                  <h2 className="ind-panel-title">{ind.title}</h2>
+                  <p className="ind-panel-audience">{ind.targetAudience}</p>
+                </div>
+
+                {/* Panel body */}
+                <div className="ind-panel-body">
+
+                  {/* Pain Points + Solutions */}
+                  <div className="ind-ps-grid">
+                    {/* Pains */}
+                    <div>
+                      <div className="ind-block-label red">
+                        <div className="ind-block-label-icon">
+                          <XCircle className="w-3 h-3" />
+                        </div>
+                        Common Bottlenecks
+                      </div>
+                      <ul className="ind-list">
+                        {ind.painPoints.map((pain, i) => (
+                          <li key={i} className="ind-list-item pain">
+                            <div className="ind-list-icon pain">
+                              <XCircle className="w-3 h-3 stroke-[2.5]" />
+                            </div>
+                            <span>{pain}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                    <span className="font-space text-[11px] sm:text-xs font-bold text-secondary uppercase tracking-widest">
-                      Vertical Overview
-                    </span>
+
+                    {/* Solutions */}
+                    <div>
+                      <div className="ind-block-label cyan">
+                        <div className="ind-block-label-icon">
+                          <Check className="w-3 h-3" />
+                        </div>
+                        TEAMZ Solutions
+                      </div>
+                      <ul className="ind-list">
+                        {ind.teamzSolutions.map((sol, i) => (
+                          <li key={i} className="ind-list-item solution">
+                            <div className="ind-list-icon solution">
+                              <Check className="w-3 h-3 stroke-[3]" />
+                            </div>
+                            <span>{sol}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
-                  <h2 className="font-space text-xl sm:text-3xl font-extrabold text-heading-custom tracking-tight leading-snug">
-                    {activeIndustry.title}
-                  </h2>
-                  <p className="text-xs sm:text-base text-body-custom leading-relaxed font-inter font-medium">
-                    {activeIndustry.targetAudience}
-                  </p>
+
+                  {/* Metrics bar */}
+                  <div className="ind-metrics-bar">
+                    <div className="ind-metrics-left">
+                      <div className="ind-metrics-icon">
+                        <Zap className="w-4 h-4" />
+                      </div>
+                      <span className="ind-metrics-text">{ind.metricsSummary}</span>
+                    </div>
+                    <Link href="/contact" className="ind-cta-btn">
+                      <span>Request Domain Blueprint</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+
                 </div>
-
-                {/* Vertical problems vs TEAMZ solutions */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 pt-4">
-                  {/* Pain Points */}
-                  <div className="space-y-3 sm:space-y-4">
-                    <h4 className="font-space text-xs sm:text-[14px] uppercase tracking-wider text-rose-600 font-extrabold">
-                      Common Industry Bottlenecks
-                    </h4>
-                    <ul className="space-y-2.5 sm:space-y-3">
-                      {activeIndustry.painPoints.map((pain, pIdx) => (
-                        <li key={pIdx} className="flex items-start gap-2.5 sm:gap-3 text-xs sm:text-sm">
-                          <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-rose-500/10 flex items-center justify-center text-rose-600 shrink-0 mt-0.5">
-                            <XCircle className="w-3.5 h-3.5 stroke-[2.5]" />
-                          </div>
-                          <span className="font-inter text-body-custom/90 leading-relaxed font-medium">
-                            {pain}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* Solutions */}
-                  <div className="space-y-3 sm:space-y-4">
-                    <h4 className="font-space text-xs sm:text-[14px] uppercase tracking-wider text-secondary font-extrabold">
-                      TEAMZ Engineered Solutions
-                    </h4>
-                    <ul className="space-y-2.5 sm:space-y-3">
-                      {activeIndustry.teamzSolutions.map((sol, sIdx) => (
-                        <li key={sIdx} className="flex items-start gap-2.5 sm:gap-3 text-xs sm:text-sm">
-                          <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-secondary/15 flex items-center justify-center text-secondary shrink-0 mt-0.5">
-                            <Check className="w-3.5 h-3.5 stroke-[3]" />
-                          </div>
-                          <span className="font-inter text-heading-custom leading-relaxed font-semibold">
-                            {sol}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                {/* Footnote Metrics */}
-                <div className="pt-4 sm:pt-6 border-t border-black/5 flex flex-col sm:flex-row items-center justify-between gap-4">
-                  <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-black/[0.02] border border-black/5 flex items-center gap-3 w-full sm:w-auto">
-                    <Zap className="w-4 h-4 sm:w-5 sm:h-5 text-secondary shrink-0" />
-                    <span className="font-space text-xs font-bold text-heading-custom">
-                      {activeIndustry.metricsSummary}
-                    </span>
-                  </div>
-
-                  <Link
-                    href="/contact"
-                    className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-slate-900 text-white font-semibold text-xs flex items-center justify-center gap-1.5 hover:bg-slate-800 transition-colors btn-glow shadow-md"
-                  >
-                    <span>Request Domain Blueprint</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </div>
-
               </motion.div>
             </AnimatePresence>
           </div>
 
         </div>
-
       </div>
     </main>
   );

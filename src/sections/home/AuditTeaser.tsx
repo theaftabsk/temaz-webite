@@ -3,115 +3,210 @@
 import React from "react";
 import Link from "next/link";
 import {
-  Monitor,
-  Search,
-  Share2,
-  Globe,
-  Crosshair,
-  BarChart2,
-  Filter,
-  TrendingUp,
-  ArrowRight,
-  Sparkles
+  Monitor, Search, Share2, Globe, Crosshair, BarChart2,
+  Filter, TrendingUp, ArrowRight, Sparkles, CheckCircle2
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { freeAuditContent } from "@/data/homeContent";
+import {
+  slideLeft, slideRight, staggerContainer, staggerItem, vpOnce
+} from "@/lib/animations";
 
 export default function AuditTeaser() {
   const analysisIcons: Record<string, any> = {
-    Monitor,
-    Search,
-    Share2,
-    Globe,
-    Crosshair,
-    BarChart2,
-    Filter,
-    TrendingUp
+    Monitor, Search, Share2, Globe, Crosshair, BarChart2, Filter, TrendingUp
   };
 
   return (
-    <section className="py-16 sm:py-24 relative overflow-hidden bg-background-custom border-b border-black/5">
-      {/* Background spotlights */}
-      <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[400px] h-[400px] rounded-full bg-secondary/5 filter blur-[120px] pointer-events-none" />
+    <section
+      id="audit"
+      style={{
+        background: "#F8FAFC",
+        padding: "6rem 0",
+        borderBottom: "1px solid #E2E8F0",
+        scrollMarginTop: "100px",
+      }}
+    >
+      <div className="container">
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch max-w-6xl mx-auto">
-          
-          {/* Left Column: Dark Navy Block */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-6 p-6 sm:p-10 md:p-12 rounded-3xl bg-slate-900 text-white border border-slate-800 shadow-2xl flex flex-col justify-between relative overflow-hidden"
+        {/* Section header */}
+        <motion.div
+          className="text-center"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={vpOnce}
+          transition={{ duration: 0.6 }}
+          style={{ marginBottom: "3.5rem" }}
+        >
+          <span className="section-tag font-outfit">Free Growth Audit</span>
+          <h2
+            className="font-outfit"
+            style={{
+              fontSize: "clamp(1.9rem,4vw,3rem)", fontWeight: 800,
+              color: "#0B1428", letterSpacing: "-0.035em",
+              lineHeight: 1.12, marginTop: "0.75rem",
+            }}
           >
-            {/* Ambient Background Glow */}
-            <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-secondary/15 filter blur-[60px] pointer-events-none" />
+            Your Biggest Growth Opportunities{" "}
+            <span style={{ color: "#3B82F6" }}>Are Hidden</span>
+          </h2>
+          <p
+            className="font-outfit"
+            style={{
+              fontSize: "1.05rem", color: "#64748B",
+              maxWidth: 540, margin: "1rem auto 0", lineHeight: 1.7,
+            }}
+          >
+            Our experts deep-dive into 8 critical areas of your digital presence and hand you a custom growth blueprint.
+          </p>
+        </motion.div>
 
-            <div className="space-y-5 sm:space-y-6 relative z-10">
-              <span className="text-xs uppercase tracking-widest text-secondary font-extrabold font-space flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4 text-secondary" />
-                {freeAuditContent.heading}
-              </span>
+        {/* Two-column layout */}
+        <div className="audit-layout">
 
-              <h2 className="font-space text-2xl sm:text-3xl md:text-4xl font-extrabold text-white leading-tight">
+          {/* Left — Dark navy CTA card */}
+          <motion.div
+            className="audit-left"
+            variants={slideLeft}
+            initial="hidden"
+            whileInView="visible"
+            viewport={vpOnce}
+          >
+            {/* Glow orb */}
+            <div style={{
+              position: "absolute", top: -60, right: -60,
+              width: 220, height: 220, borderRadius: "50%",
+              background: "radial-gradient(circle, rgba(96,165,250,0.18) 0%, transparent 70%)",
+              filter: "blur(50px)", pointerEvents: "none",
+            }} />
+
+            <div style={{ position: "relative", zIndex: 1 }}>
+              <div style={{
+                display: "inline-flex", alignItems: "center", gap: "0.5rem",
+                marginBottom: "1.5rem",
+              }}>
+                <Sparkles className="w-4 h-4" style={{ color: "#93C5FD" }} />
+                <span className="font-outfit" style={{
+                  fontSize: "0.72rem", fontWeight: 700,
+                  textTransform: "uppercase", letterSpacing: "1.5px", color: "#93C5FD",
+                }}>
+                  {freeAuditContent.heading}
+                </span>
+              </div>
+
+              <h2 className="font-outfit" style={{
+                fontSize: "clamp(1.6rem,3vw,2.4rem)", fontWeight: 800,
+                color: "#FFFFFF", lineHeight: 1.18, letterSpacing: "-0.03em",
+                marginBottom: "1.25rem",
+              }}>
                 {freeAuditContent.title}
               </h2>
 
-              <p className="text-sm sm:text-base md:text-lg text-white/80 font-inter leading-relaxed italic">
-                "{freeAuditContent.subheading}"
+              <p className="font-outfit" style={{
+                fontSize: "1rem", color: "rgba(255,255,255,0.72)",
+                lineHeight: 1.7, fontStyle: "italic", marginBottom: "2.5rem",
+              }}>
+                &ldquo;{freeAuditContent.subheading}&rdquo;
               </p>
+
+              {/* Checkmarks */}
+              {["No obligation", "Delivered in 48 hrs", "100% actionable insights"].map((item, i) => (
+                <div key={i} style={{
+                  display: "flex", alignItems: "center", gap: "0.65rem",
+                  marginBottom: "0.65rem",
+                }}>
+                  <CheckCircle2 className="w-4 h-4" style={{ color: "#34D399", flexShrink: 0 }} />
+                  <span className="font-outfit" style={{ fontSize: "0.9rem", color: "rgba(255,255,255,0.85)" }}>
+                    {item}
+                  </span>
+                </div>
+              ))}
             </div>
 
-            {/* Solid Gold Button */}
-            <div className="pt-8 sm:pt-10 relative z-10">
+            {/* CTA Button */}
+            <div style={{ position: "relative", zIndex: 1, marginTop: "2.5rem" }}>
               <Link
                 href="/audit"
-                className="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 text-xs sm:text-base font-bold text-slate-950 bg-secondary rounded-full hover:bg-secondary/90 flex items-center justify-center gap-2 group transition-all duration-200 btn-glow shadow-xl"
+                style={{
+                  display: "inline-flex", alignItems: "center", gap: "0.75rem",
+                  padding: "1rem 2rem",
+                  background: "#FFFFFF", color: "#1E3A8A",
+                  borderRadius: 50, fontWeight: 800, fontSize: "0.96rem",
+                  textDecoration: "none",
+                  boxShadow: "0 12px 32px rgba(0,0,0,0.2)",
+                  transition: "all 0.3s ease",
+                }}
+                onMouseEnter={e => {
+                  e.currentTarget.style.transform = "translateY(-2px)";
+                  e.currentTarget.style.boxShadow = "0 16px 40px rgba(0,0,0,0.28)";
+                }}
+                onMouseLeave={e => {
+                  e.currentTarget.style.transform = "translateY(0)";
+                  e.currentTarget.style.boxShadow = "0 12px 32px rgba(0,0,0,0.2)";
+                }}
               >
                 <span>{freeAuditContent.cta}</span>
-                <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </motion.div>
 
-          {/* Right Column: White Block with 8 Analysis Module Cards */}
+          {/* Right — Analysis modules grid */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-6 p-6 sm:p-10 md:p-12 rounded-3xl bg-surface-card border border-black/5 shadow-xl flex flex-col justify-between"
+            className="audit-right"
+            variants={slideRight}
+            initial="hidden"
+            whileInView="visible"
+            viewport={vpOnce}
           >
-            <div>
-              <h3 className="font-space text-xl sm:text-2xl font-bold text-heading-custom mb-6">
-                We'll analyse your
-              </h3>
+            <h3 className="font-outfit" style={{
+              fontSize: "1.35rem", fontWeight: 800, color: "#0B1428",
+              marginBottom: "0.4rem",
+            }}>
+              We&apos;ll analyse your
+            </h3>
+            <p className="font-outfit" style={{
+              fontSize: "0.88rem", color: "#64748B", marginBottom: "1.75rem",
+            }}>
+              8 critical growth areas — covered comprehensively
+            </p>
 
-              {/* 8 Analysis Cards Grid (2x4) */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
-                {freeAuditContent.analysisModules.map((mod, idx) => {
-                  const IconComponent = analysisIcons[mod.iconName] || Monitor;
-                  return (
-                    <div
-                      key={idx}
-                      className="p-4 sm:p-5 rounded-2xl bg-black/[0.02] border border-black/5 flex items-center gap-3 hover:bg-black/[0.04] transition-colors"
-                    >
-                      <div className="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0 shadow-xs">
-                        <IconComponent className="w-4 h-4 stroke-[2]" />
-                      </div>
-                      <span className="font-space text-sm sm:text-[15px] font-bold text-heading-custom">
-                        {mod.title}
-                      </span>
+            <motion.div
+              className="audit-modules-grid"
+              variants={staggerContainer}
+              initial="hidden"
+              whileInView="visible"
+              viewport={vpOnce}
+            >
+              {freeAuditContent.analysisModules.map((mod, idx) => {
+                const IconComponent = analysisIcons[mod.iconName] || Monitor;
+                return (
+                  <motion.div
+                    key={idx}
+                    variants={staggerItem}
+                    className="audit-module-item"
+                  >
+                    <div className="audit-icon-box">
+                      <IconComponent className="w-4 h-4" strokeWidth={2} />
                     </div>
-                  );
-                })}
-              </div>
-            </div>
+                    <span className="font-outfit" style={{
+                      fontSize: "0.88rem", fontWeight: 700, color: "#0B1428",
+                    }}>
+                      {mod.title}
+                    </span>
+                  </motion.div>
+                );
+              })}
+            </motion.div>
 
-            {/* Footnote */}
-            <div className="pt-8 border-t border-black/5 mt-8">
-              <p className="font-inter text-xs sm:text-sm text-body-custom/80 italic font-medium">
+            {/* Disclaimer */}
+            <div style={{
+              marginTop: "1.75rem", paddingTop: "1.25rem",
+              borderTop: "1px solid #E2E8F0",
+            }}>
+              <p className="font-outfit" style={{
+                fontSize: "0.82rem", color: "#94A3B8", fontStyle: "italic",
+              }}>
                 {freeAuditContent.disclaimer}
               </p>
             </div>

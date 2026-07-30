@@ -23,7 +23,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased bg-background-custom text-body-custom min-h-screen">
+      <body className="antialiased min-h-screen" style={{ background: "#FFFFFF", color: "#0B0F1A", fontFamily: "'Outfit', -apple-system, sans-serif" }}>
         <Navbar />
         {children}
         <Footer />

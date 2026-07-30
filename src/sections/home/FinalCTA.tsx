@@ -2,55 +2,136 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, MessageSquare, Flame, Zap } from "lucide-react";
 import { finalCTAContent } from "@/data/homeContent";
+import { ArrowRight, MessageSquare } from "lucide-react";
 
 export default function FinalCTA() {
   return (
-    <section className="py-24 relative overflow-hidden bg-background-custom border-t border-black/5">
-      {/* Background glow structures */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full bg-primary/5 filter blur-[150px] pointer-events-none" />
+    <section
+      style={{
+        background: "linear-gradient(180deg,#080A12 0%,#0E143C 40%,#1A3BAF 80%,#3B82F6 100%)",
+        padding: "8rem 0",
+        position: "relative",
+        overflow: "hidden",
+      }}
+    >
+      {/* Dot grid overlay */}
+      <div style={{
+        position: "absolute", inset: 0, pointerEvents: "none",
+        backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px)",
+        backgroundSize: "40px 40px",
+        maskImage: "radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%)",
+        WebkitMaskImage: "radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%)",
+        animation: "gridDrift 30s linear infinite",
+      }} />
 
-      <div className="max-w-5xl mx-auto px-6 relative z-10 text-center">
-        
-        {/* Status card */}
-        <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-bold uppercase tracking-wider text-secondary font-space mb-8">
-          <Flame className="w-3.5 h-3.5 text-secondary animate-pulse" />
-          <span>Strategy Session Reservation</span>
+      {/* Glow orb */}
+      <div style={{
+        position: "absolute", top: "20%", left: "50%",
+        transform: "translateX(-50%)",
+        width: 700, height: 400, borderRadius: "50%",
+        background: "radial-gradient(ellipse, rgba(96,165,250,0.2) 0%, transparent 70%)",
+        filter: "blur(60px)", pointerEvents: "none",
+        animation: "glowPulse 8s ease-in-out infinite",
+      }} />
+
+      <div className="container" style={{ position: "relative", zIndex: 2, textAlign: "center" }}>
+
+        {/* Badge */}
+        <div className="scroll-reveal" style={{ marginBottom: "1.5rem" }}>
+          <span style={{
+            display: "inline-flex", alignItems: "center", gap: 8,
+            padding: "0.4rem 1.1rem", borderRadius: 50,
+            background: "rgba(59,130,246,0.2)",
+            border: "1px solid rgba(147,197,253,0.35)",
+            color: "#93C5FD", fontSize: "0.72rem",
+            fontWeight: 700, textTransform: "uppercase", letterSpacing: "1.5px",
+          }}>
+            <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#60A5FA", display: "inline-block", animation: "glowPulse 2s ease-in-out infinite" }} />
+            Strategy Session Reservation
+          </span>
         </div>
 
-        <h2 className="font-space text-4xl sm:text-5xl md:text-6xl font-extrabold text-heading-custom leading-tight mb-6">
-          Ready to Scale Your <span className="text-primary">Business?</span>
+        {/* Headline */}
+        <h2
+          className="scroll-reveal"
+          style={{
+            fontSize: "clamp(2.5rem,5vw,4rem)",
+            fontWeight: 800,
+            color: "#FFFFFF",
+            letterSpacing: "-0.04em",
+            lineHeight: 1.08,
+            marginBottom: "1.5rem",
+          }}
+        >
+          Ready to Scale Your{" "}
+          <span style={{ color: "#93C5FD" }}>Business?</span>
         </h2>
-        
-        <p className="text-base sm:text-lg md:text-xl text-slate-950 font-bold leading-relaxed max-w-3xl mx-auto mb-10 font-inter">
+
+        {/* Description */}
+        <p
+          className="scroll-reveal"
+          style={{
+            fontSize: "1.1rem",
+            color: "rgba(255,255,255,0.72)",
+            maxWidth: 640,
+            margin: "0 auto 3rem",
+            lineHeight: 1.75,
+          }}
+        >
           {finalCTAContent.description}
         </p>
 
         {/* Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div className="scroll-reveal" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "1rem", flexWrap: "wrap" }}>
           <Link
             href="/contact"
-            className="w-full sm:w-auto px-8 py-4 text-[16px] font-semibold text-white bg-primary rounded-full hover:bg-primary/95 flex items-center justify-center gap-2 group transition-all duration-200 btn-glow"
+            style={{
+              display: "inline-flex", alignItems: "center", gap: "0.8rem",
+              height: 62, padding: "0 1.8rem 0 2.2rem",
+              background: "#FFFFFF",
+              color: "#1E3A8A",
+              fontSize: "1.05rem", fontWeight: 700,
+              borderRadius: 18, border: "none", cursor: "pointer",
+              transition: "all 0.3s ease",
+              boxShadow: "0 8px 28px rgba(0,0,0,0.2)",
+              textDecoration: "none",
+            }}
+            onMouseEnter={e => (e.currentTarget.style.transform = "translateY(-3px)")}
+            onMouseLeave={e => (e.currentTarget.style.transform = "translateY(0)")}
           >
-            <span>{finalCTAContent.primaryCTA}</span>
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            {finalCTAContent.primaryCTA}
+            <span style={{ width: 38, height: 38, borderRadius: "50%", background: "rgba(30,58,138,0.1)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <ArrowRight className="w-4 h-4" />
+            </span>
           </Link>
+
           <Link
             href="/contact#office"
-            className="w-full sm:w-auto px-8 py-4 text-[16px] font-semibold text-heading-custom border border-black/10 rounded-full hover:bg-black/5 hover:border-black/20 flex items-center justify-center gap-1.5 transition-all duration-200"
+            style={{
+              display: "inline-flex", alignItems: "center", gap: "0.7rem",
+              height: 62, padding: "0 1.8rem",
+              background: "rgba(255,255,255,0.1)",
+              color: "rgba(255,255,255,0.9)",
+              fontSize: "0.96rem", fontWeight: 600,
+              borderRadius: 18,
+              border: "1.5px solid rgba(255,255,255,0.22)",
+              backdropFilter: "blur(8px)",
+              transition: "all 0.3s ease",
+              textDecoration: "none",
+            }}
+            onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,0.18)"; e.currentTarget.style.transform = "translateY(-2px)"; }}
+            onMouseLeave={e => { e.currentTarget.style.background = "rgba(255,255,255,0.1)"; e.currentTarget.style.transform = "translateY(0)"; }}
           >
-            <MessageSquare className="w-5 h-5 text-accent" />
-            <span>{finalCTAContent.secondaryCTA}</span>
+            <MessageSquare className="w-4 h-4" />
+            {finalCTAContent.secondaryCTA}
           </Link>
         </div>
 
         {/* Guarantee text */}
-        <div className="mt-8 text-xs text-muted-custom font-inter uppercase tracking-widest flex items-center justify-center gap-1.5">
-          <Zap className="w-3.5 h-3.5 text-accent shrink-0" />
-          <span>100% Free Consultation. No Obligation. 30 Minutes of Custom Blueprinting.</span>
-        </div>
-
+        <p className="scroll-reveal" style={{ marginTop: "2rem", fontSize: "0.78rem", color: "rgba(255,255,255,0.45)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.8px" }}>
+          100% Free Consultation · No Obligation · 30-Min Custom Blueprint
+        </p>
       </div>
     </section>
   );
