@@ -14,16 +14,14 @@ export default function TeamzLogo({
   lightMode = false,
 }: TeamzLogoProps) {
   const sizeMap = {
-    sm:   { height: 32, fontSize: 22, letterSpacing: 2,   gap: 6 },
-    md:   { height: 40, fontSize: 28, letterSpacing: 2.5, gap: 8 },
-    lg:   { height: 52, fontSize: 36, letterSpacing: 3,   gap: 10 },
-    xl:   { height: 72, fontSize: 50, letterSpacing: 4,   gap: 14 },
-    "2xl":{ height: 88, fontSize: 62, letterSpacing: 5,   gap: 18 },
+    sm:   { height: 32, fontSize: 22, letterSpacing: 1.5, width: 105 },
+    md:   { height: 40, fontSize: 28, letterSpacing: 2,   width: 135 },
+    lg:   { height: 52, fontSize: 36, letterSpacing: 2.5, width: 175 },
+    xl:   { height: 72, fontSize: 50, letterSpacing: 3.5, width: 240 },
+    "2xl":{ height: 88, fontSize: 62, letterSpacing: 4.5, width: 300 },
   };
 
-  const { height, fontSize, letterSpacing, gap } = sizeMap[size];
-  // Calculate width with ample space for "TEAM" + gap + "Z"
-  const totalWidth = fontSize * 0.72 * 5 + letterSpacing * 4 + gap;
+  const { height, fontSize, letterSpacing, width } = sizeMap[size];
   const teamColor = lightMode ? "#0F172A" : "#FFFFFF";
   const zColor = "#3B82F6";
   const baselineY = height * 0.76;
@@ -34,9 +32,9 @@ export default function TeamzLogo({
       style={{ height }}
     >
       <svg
-        width={totalWidth}
+        width={width}
         height={height}
-        viewBox={`0 0 ${totalWidth} ${height}`}
+        viewBox={`0 0 ${width} ${height}`}
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-label="TEAMZ Logo"
@@ -49,10 +47,9 @@ export default function TeamzLogo({
           fontSize={fontSize}
           fontWeight="900"
           letterSpacing={letterSpacing}
-          style={{ fontVariantNumeric: "tabular-nums" }}
         >
           <tspan fill={teamColor}>TEAM</tspan>
-          <tspan fill={zColor} dx={gap}>Z</tspan>
+          <tspan fill={zColor}>Z</tspan>
         </text>
       </svg>
     </div>
