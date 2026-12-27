@@ -12,7 +12,7 @@ export default function ContactPage() {
   return (
     <main className="bg-white text-[#10233E]">
       {/* Hero */}
-      <section className="bg-[#10233E] text-white py-16 lg:py-20">
+      <section className="bg-[#10233E] text-white pt-32 pb-16 lg:pt-36 lg:pb-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
           <span className="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest bg-[#368BD0]/20 text-[#EAF4FC] border border-[#368BD0]/30">
             Contact Us

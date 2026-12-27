@@ -69,61 +69,66 @@ const whyIcons = [Compass, Layers, Target, Users, Sparkles];
 export default function HomePage() {
   return (
     <main className="bg-white text-[#10233E] overflow-hidden">
-      {/* SECTION 1: HERO */}
-      <section className="relative overflow-hidden bg-white pt-14 pb-20 lg:pt-20 lg:pb-28 border-b border-slate-100">
-        {/* Subtle SaaS spotlight */}
+      {/* SECTION 1: HERO — Signature Dark Navy -> Blue -> White Gradient */}
+      <section className="teamz-hero-bg pt-32 pb-16 lg:pt-36 lg:pb-24">
+        {/* Soft glowing orbs */}
         <div
-          className="pointer-events-none absolute top-0 right-0 w-[640px] h-[640px] rounded-full bg-[#EAF4FC]/70 blur-3xl -translate-y-1/3 translate-x-1/4"
+          className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#368BD0]/25 blur-3xl"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-[#368BD0]/20 blur-3xl"
           aria-hidden="true"
         />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-            <MotionReveal className="lg:col-span-6 space-y-6 text-center lg:text-left">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EAF4FC] text-[#368BD0] text-xs font-bold tracking-widest uppercase border border-[#368BD0]/20">
-                DIGITAL PRODUCT DEVELOPMENT
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <MotionReveal className="space-y-6 max-w-3xl mx-auto">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-[#EAF4FC] text-xs font-bold tracking-widest uppercase">
+              DIGITAL PRODUCT DEVELOPMENT
+            </span>
+
+            <h1 className="text-4xl sm:text-5xl lg:text-[3.6rem] font-extrabold text-white leading-[1.08] tracking-tight">
+              Ideas Deserve Great Technology.
+              <span className="block text-[#EAF4FC] mt-2">
+                We Design. We Develop. We Deliver.
               </span>
+            </h1>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold text-[#10233E] leading-[1.08] tracking-tight">
-                Ideas Deserve Great Technology.
-                <span className="block text-[#368BD0] mt-2">
-                  We Design. We Develop. We Deliver.
-                </span>
-              </h1>
+            <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl mx-auto">
+              We turn business requirements into useful software, intuitive digital experiences and mobile applications. From the first idea to the final product, TEAMZ helps bring your vision to life.
+            </p>
 
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
-                We turn business requirements into useful software, intuitive digital experiences and mobile applications. From the first idea to the final product, TEAMZ helps bring your vision to life.
-              </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
+              <Link
+                href="/contact"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#368BD0] hover:bg-[#2B77B6] text-white font-semibold text-base transition-all shadow-lg shadow-[#10233E]/30"
+              >
+                Discuss Your Project
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/services"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/12 hover:bg-white/20 text-white font-semibold text-base border border-white/25 backdrop-blur-md transition-colors"
+              >
+                Explore Our Services
+              </Link>
+            </div>
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5 pt-2">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#10233E] hover:bg-[#1A3358] text-white font-semibold text-base transition-all shadow-md shadow-[#10233E]/15"
-                >
-                  Discuss Your Project
-                  <ArrowRight className="w-4 h-4 text-[#368BD0]" />
-                </Link>
-                <Link
-                  href="/services"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#F5F7FA] hover:bg-[#EAF4FC] text-[#10233E] font-semibold text-base border border-slate-200 transition-colors"
-                >
-                  Explore Our Services
-                </Link>
-              </div>
+            <div className="pt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-semibold text-slate-200/90">
+              <span>Custom Software Development</span>
+              <span className="text-[#EAF4FC]">•</span>
+              <span>UI/UX Design</span>
+              <span className="text-[#EAF4FC]">•</span>
+              <span>App Development</span>
+            </div>
+          </MotionReveal>
 
-              <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs font-semibold text-slate-500">
-                <span>Custom Software Development</span>
-                <span className="text-[#368BD0]">•</span>
-                <span>UI/UX Design</span>
-                <span className="text-[#368BD0]">•</span>
-                <span>App Development</span>
-              </div>
-            </MotionReveal>
-
-            <MotionReveal delay={0.1} className="lg:col-span-6">
+          {/* Centered Hero Product Suite Showcase */}
+          <MotionReveal delay={0.12} className="mt-12 lg:mt-14 max-w-4xl mx-auto text-left">
+            <div className="rounded-3xl bg-white/95 backdrop-blur-xl border border-white/80 p-4 sm:p-6 mockup-shadow">
               <HeroProductSuite />
-            </MotionReveal>
-          </div>
+            </div>
+          </MotionReveal>
         </div>
       </section>
 
@@ -131,7 +136,7 @@ export default function HomePage() {
       <section className="py-20 lg:py-24 bg-[#F5F7FA] border-b border-slate-200/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <MotionReveal className="max-w-3xl mx-auto text-center space-y-4">
-            <span className="inline-block px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-bold uppercase tracking-widest text-[#368BD0]">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-white border border-slate-200 text-xs font-bold uppercase tracking-widest text-[#368BD0]">
               The Business Challenge
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-[#10233E]">
@@ -171,7 +176,7 @@ export default function HomePage() {
       <section className="py-20 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <MotionReveal className="max-w-3xl mx-auto text-center space-y-4">
-            <span className="inline-block px-3 py-1 rounded-full bg-[#EAF4FC] text-xs font-bold uppercase tracking-widest text-[#368BD0]">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-[#EAF4FC] text-xs font-bold uppercase tracking-widest text-[#368BD0]">
               Our Approach
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-[#10233E]">
@@ -183,7 +188,6 @@ export default function HomePage() {
           </MotionReveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-14 relative">
-            {/* Subtle connector bar on desktop */}
             <div
               className="hidden md:block absolute top-12 left-1/6 right-1/6 h-0.5 bg-slate-200 z-0"
               aria-hidden="true"
@@ -232,7 +236,7 @@ export default function HomePage() {
               const Icon = serviceIcons[idx];
               return (
                 <MotionReveal key={service.title} delay={idx * 0.08}>
-                  <div className="h-full rounded-2xl bg-[#1A3358]/70 border border-white/15 border-t-2 border-t-[#368BD0] p-7 flex flex-col justify-between space-y-6 hover:border-[#368BD0] transition-all">
+                  <div className="h-full rounded-2xl bg-[#1A3358]/75 border border-white/15 border-t-2 border-t-[#368BD0] p-7 flex flex-col justify-between space-y-6 hover:border-[#368BD0] transition-all">
                     <div className="space-y-4">
                       <div className="w-12 h-12 rounded-xl bg-[#368BD0]/20 border border-[#368BD0]/40 text-[#368BD0] flex items-center justify-center">
                         <Icon className="w-6 h-6" />
@@ -275,7 +279,7 @@ export default function HomePage() {
       <section className="py-20 lg:py-24 bg-[#F5F7FA] border-b border-slate-200/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <MotionReveal className="max-w-3xl mx-auto text-center space-y-3 mb-12">
-            <span className="inline-block px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-bold uppercase tracking-widest text-[#368BD0]">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-white border border-slate-200 text-xs font-bold uppercase tracking-widest text-[#368BD0]">
               Product Capabilities
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-[#10233E]">
@@ -296,7 +300,7 @@ export default function HomePage() {
       <section className="py-20 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <MotionReveal className="max-w-3xl mx-auto text-center space-y-3 mb-12">
-            <span className="inline-block px-3 py-1 rounded-full bg-[#EAF4FC] text-xs font-bold uppercase tracking-widest text-[#368BD0]">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-[#EAF4FC] text-xs font-bold uppercase tracking-widest text-[#368BD0]">
               Interactive Product Experience
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-[#10233E]">
@@ -317,7 +321,7 @@ export default function HomePage() {
       <section className="py-20 lg:py-24 bg-[#F5F7FA] border-y border-slate-200/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <MotionReveal className="max-w-3xl mx-auto text-center space-y-3 mb-12">
-            <span className="inline-block px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-bold uppercase tracking-widest text-[#368BD0]">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-white border border-slate-200 text-xs font-bold uppercase tracking-widest text-[#368BD0]">
               How We Work
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-[#10233E]">
@@ -353,7 +357,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <MotionReveal className="lg:col-span-5 space-y-4 text-center lg:text-left">
-              <span className="inline-block px-3 py-1 rounded-full bg-[#EAF4FC] text-xs font-bold uppercase tracking-widest text-[#368BD0]">
+              <span className="inline-block px-3.5 py-1 rounded-full bg-[#EAF4FC] text-xs font-bold uppercase tracking-widest text-[#368BD0]">
                 Why TEAMZ
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold text-[#10233E]">
@@ -399,7 +403,7 @@ export default function HomePage() {
       <section className="py-20 lg:py-24 bg-[#F5F7FA] border-y border-slate-200/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <MotionReveal className="max-w-3xl mx-auto text-center space-y-3 mb-12">
-            <span className="inline-block px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-bold uppercase tracking-widest text-[#368BD0]">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-white border border-slate-200 text-xs font-bold uppercase tracking-widest text-[#368BD0]">
               Industries
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-[#10233E]">
@@ -432,7 +436,7 @@ export default function HomePage() {
           <div className="mt-10 text-center">
             <Link
               href="/industries"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-[#10233E] hover:border-[#368BD0]/50 hover:text-[#368BD0] transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-slate-200 text-sm font-semibold text-[#10233E] hover:border-[#368BD0]/50 hover:text-[#368BD0] transition-colors shadow-xs"
             >
               Explore All Industries
               <ArrowRight className="w-4 h-4" />
@@ -445,7 +449,7 @@ export default function HomePage() {
       <section className="py-20 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <MotionReveal className="max-w-3xl mx-auto text-center space-y-3 mb-12">
-            <span className="inline-block px-3 py-1 rounded-full bg-[#EAF4FC] text-xs font-bold uppercase tracking-widest text-[#368BD0]">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-[#EAF4FC] text-xs font-bold uppercase tracking-widest text-[#368BD0]">
               Our Work &amp; Product Concepts
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-[#10233E]">
@@ -504,7 +508,7 @@ export default function HomePage() {
           <div className="mt-10 text-center">
             <Link
               href="/our-work"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#10233E] hover:bg-[#1A3358] text-white text-sm font-semibold transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#10233E] hover:bg-[#1A3358] text-white text-sm font-semibold transition-colors"
             >
               View All Product Concepts
               <ArrowRight className="w-4 h-4 text-[#368BD0]" />
@@ -542,7 +546,7 @@ export default function HomePage() {
             ].map((commitment) => (
               <div
                 key={commitment.title}
-                className="bg-white rounded-xl border border-slate-200 p-5 space-y-1.5 shadow-xs"
+                className="bg-white rounded-2xl border border-slate-200 p-5 space-y-1.5 shadow-xs"
               >
                 <div className="text-sm font-bold text-[#10233E]">{commitment.title}</div>
                 <p className="text-xs text-slate-600 leading-relaxed">{commitment.desc}</p>
@@ -556,7 +560,7 @@ export default function HomePage() {
       <section className="py-20 lg:py-24 bg-[#F5F7FA]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <MotionReveal className="text-center space-y-3 mb-12">
-            <span className="inline-block px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-bold uppercase tracking-widest text-[#368BD0]">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-white border border-slate-200 text-xs font-bold uppercase tracking-widest text-[#368BD0]">
               FAQs
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-[#10233E]">

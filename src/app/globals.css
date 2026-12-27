@@ -48,35 +48,56 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: #368BD0;
   border-radius: 9999px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
+/* Signature TEAMZ Hero (Deep Navy -> Light Blue -> White) */
+.teamz-hero-bg {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    #0A172A 0%,
+    #10233E 34%,
+    #1D4A82 64%,
+    #368BD0 84%,
+    #FFFFFF 100%
+  );
+  overflow: hidden;
 }
 
-/* Clean utility classes for product mockups & surfaces */
+.teamz-hero-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, black 25%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, black 25%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Elevated SaaS Cards */
 .surface-card {
   background: #FFFFFF;
   border: 1px solid #E2E8F0;
-  box-shadow: 0 4px 20px -2px rgba(16, 35, 62, 0.05);
+  box-shadow: 0 6px 24px -4px rgba(16, 35, 62, 0.06);
 }
 
 .surface-card-hover {
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
               border-color 0.25s ease;
 }
 
 .surface-card-hover:hover {
-  transform: translateY(-2px);
-  border-color: rgba(54, 139, 208, 0.4);
-  box-shadow: 0 14px 32px -4px rgba(16, 35, 62, 0.09);
+  transform: translateY(-4px);
+  border-color: rgba(54, 139, 208, 0.45);
+  box-shadow: 0 20px 44px -8px rgba(16, 35, 62, 0.12);
 }
 
 .mockup-shadow {
   box-shadow:
-    0 20px 50px -12px rgba(16, 35, 62, 0.14),
-    0 4px 16px -4px rgba(16, 35, 62, 0.06);
+    0 25px 60px -12px rgba(10, 23, 42, 0.25),
+    0 8px 24px -6px rgba(16, 35, 62, 0.12);
 }
