@@ -1,225 +1,120 @@
-"use client";
-
-import React from "react";
-import { motion } from "framer-motion";
-import {
-  Target, Eye, Compass, Search, Wrench, Repeat, TrendingUp,
-  ArrowRight, Sparkles,
-} from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
-import { aboutContent } from "@/data/aboutContent";
-import { frameworkContent } from "@/data/homeContent";
-import "./about.css";
+import { ArrowRight, Compass, Layers, Code2, Users } from "lucide-react";
+import FinalCTASection from "@/components/FinalCTASection";
 
-const stepIcons = [Search, Wrench, Target, Repeat, TrendingUp];
+export const metadata: Metadata = {
+  title: "About TEAMZ — Digital Product Development Philosophy",
+  description:
+    "We believe technology should solve real problems. Learn how TEAMZ approaches custom software development, UI/UX design, and app development.",
+};
 
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 22 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.55, delay },
-});
+const pillars = [
+  {
+    icon: Compass,
+    title: "Understanding business requirements",
+    desc: "We begin by listening carefully to how your business operates, where friction exists, and what outcome matters most.",
+  },
+  {
+    icon: Layers,
+    title: "Designing meaningful experiences",
+    desc: "Before writing code, we map user journeys and design clear interfaces that feel intuitive for everyday users.",
+  },
+  {
+    icon: Code2,
+    title: "Developing practical technology",
+    desc: "We build customised software, web applications, and mobile apps tailored around your actual operational requirements.",
+  },
+  {
+    icon: Users,
+    title: "Working collaboratively",
+    desc: "We keep communication direct and transparent—sharing progress, prototypes, and milestones throughout the project.",
+  },
+];
 
 export default function AboutPage() {
   return (
-    <main className="about-page">
-
-      {/* ══════════════════ 1. DARK HERO ══════════════════ */}
-      <section className="about-hero">
-        {/* Orbs */}
-        <div className="about-hero-orb about-hero-orb-1" />
-        <div className="about-hero-orb about-hero-orb-2" />
-        <div className="about-hero-orb about-hero-orb-3" />
-
-        <div className="about-hero-inner">
-          <motion.div className="about-hero-eyebrow" {...fadeUp(0)}>
-            <Compass className="w-3.5 h-3.5" />
-            Our DNA &amp; Philosophy
-          </motion.div>
-
-          <motion.h1 className="about-hero-h1" {...fadeUp(0.08)}>
-            We Don&apos;t Execute Tasks.{" "}
-            <span>We Engineer Growth.</span>
-          </motion.h1>
-
-          <motion.p className="about-hero-sub" {...fadeUp(0.15)}>
-            Discover the philosophy, mission, and operational standards that set
-            TEAMZ apart from traditional marketing agencies.
-          </motion.p>
-
-          {/* Stat pills */}
-          <motion.div className="about-hero-stats" {...fadeUp(0.22)}>
-            <div className="about-hero-stat">
-              <div className="about-hero-stat-dot" />
-              <span>Mission-Led</span>
-            </div>
-            <div className="about-hero-stat-sep" />
-            <div className="about-hero-stat">
-              <div className="about-hero-stat-dot" />
-              <span>200+ Businesses Transformed</span>
-            </div>
-            <div className="about-hero-stat-sep" />
-            <div className="about-hero-stat">
-              <div className="about-hero-stat-dot" />
-              <span>5+ Years Experience</span>
-            </div>
-          </motion.div>
+    <main className="bg-white text-[#10233E]">
+      {/* Hero */}
+      <section className="bg-[#10233E] text-white py-20 lg:py-24">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
+          <span className="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest bg-[#368BD0]/20 text-[#EAF4FC] border border-[#368BD0]/30">
+            About TEAMZ
+          </span>
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
+            We Believe Technology Should Solve Real Problems.
+          </h1>
+          <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
+            TEAMZ is a digital product development company focused on converting business ideas, challenges, and operational requirements into custom software, thoughtful UI/UX design, and mobile applications.
+          </p>
         </div>
       </section>
 
-      {/* ══════════════════ BODY ══════════════════ */}
-      <div className="about-body">
-
-        {/* ── 2. MISSION & VISION ── */}
-        <div>
-          <div className="about-sec-header" style={{ marginBottom: "1.5rem" }}>
-            <span className="about-sec-tag">
-              <Sparkles className="w-3 h-3" />
-              Who We Are
+      {/* Philosophy */}
+      <section className="py-20 bg-[#F5F7FA] border-b border-slate-200/70">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+          <div className="md:col-span-5 space-y-3">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#368BD0]">
+              Our Philosophy
             </span>
-            <h2 className="about-sec-title">
-              Mission &amp; <span>Vision</span>
+            <h2 className="text-3xl font-bold text-[#10233E]">
+              Business-First, Product-Led.
+            </h2>
+          </div>
+          <div className="md:col-span-7 space-y-4 text-base text-slate-600 leading-relaxed">
+            <p>
+              Too often, businesses are forced to bend their workflows around generic software—or juggle disconnected tools that slow teams down.
+            </p>
+            <p>
+              Our approach is simple: <strong className="text-[#10233E]">Understand the Business → Design the Experience → Develop the Product.</strong> When technology is built around clear requirements and real user needs, it becomes a practical asset rather than a daily hurdle.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 4 Approach Pillars */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#368BD0]">
+              How We Approach Projects
+            </span>
+            <h2 className="text-3xl font-bold text-[#10233E]">
+              We Understand. We Design. We Develop.
             </h2>
           </div>
 
-          <div className="about-mv-grid">
-            {/* Mission */}
-            <motion.div
-              className="about-mv-card mission"
-              initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }} transition={{ duration: 0.5 }}
-            >
-              <div className="about-mv-icon">
-                <Target className="w-6 h-6 stroke-[2]" />
-              </div>
-              <div>
-                <h3 className="about-mv-title">{aboutContent.mission.title}</h3>
-                <p className="about-mv-desc">{aboutContent.mission.description}</p>
-              </div>
-              <div className="about-mv-footer">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Goal-Driven Execution</span>
-              </div>
-            </motion.div>
-
-            {/* Vision */}
-            <motion.div
-              className="about-mv-card vision"
-              initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.09 }}
-            >
-              <div className="about-mv-icon">
-                <Eye className="w-6 h-6 stroke-[2]" />
-              </div>
-              <div>
-                <h3 className="about-mv-title">{aboutContent.vision.title}</h3>
-                <p className="about-mv-desc">{aboutContent.vision.description}</p>
-              </div>
-              <div className="about-mv-footer">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Global Transformation Engine</span>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-
-        {/* ── 3. IDEOLOGY BANNER ── */}
-        <motion.div
-          className="about-ideology"
-          initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }} transition={{ duration: 0.6 }}
-        >
-          <div className="about-ideology-orb-a" />
-          <div className="about-ideology-orb-b" />
-          <div className="about-ideology-inner">
-            <span className="about-ideology-tag">Operational Ideology</span>
-            <h2 className="about-ideology-title">{aboutContent.whyTeamz.title}</h2>
-            <p className="about-ideology-intro">{aboutContent.whyTeamz.intro}</p>
-            <blockquote className="about-ideology-quote">
-              &ldquo;{aboutContent.whyTeamz.focus}&rdquo;
-            </blockquote>
-          </div>
-        </motion.div>
-
-        {/* ── 4. FRAMEWORK STEPS ── */}
-        <div>
-          <div className="about-sec-header" style={{ marginBottom: "1.5rem" }}>
-            <span className="about-sec-tag">Our Systematic Approach</span>
-            <h2 className="about-sec-title">{frameworkContent.subheading}</h2>
-          </div>
-
-          <div className="about-steps-grid">
-            {frameworkContent.steps.map((step, i) => {
-              const Icon = stepIcons[i % stepIcons.length];
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {pillars.map((item) => {
+              const Icon = item.icon;
               return (
-                <motion.div
-                  key={i}
-                  className="about-step-card"
-                  initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.07 }}
+                <div
+                  key={item.title}
+                  className="p-6 rounded-xl bg-[#F5F7FA] border border-slate-200 space-y-3"
                 >
-                  <div className="about-step-icon">
-                    <Icon className="w-5 h-5 stroke-[2]" />
+                  <div className="w-10 h-10 rounded-lg bg-white border border-slate-200 text-[#368BD0] flex items-center justify-center">
+                    <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="about-step-title">{step.title}</h3>
-                  <p className="about-step-desc">{step.description}</p>
-                  <span className="about-step-num">{step.number}</span>
-                </motion.div>
+                  <h3 className="text-base font-bold text-[#10233E]">{item.title}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">{item.desc}</p>
+                </div>
               );
             })}
           </div>
-        </div>
 
-        {/* ── 5. CORE VALUES ── */}
-        <div>
-          <div className="about-sec-header" style={{ marginBottom: "1.5rem" }}>
-            <span className="about-sec-tag">Core Principles</span>
-            <h2 className="about-sec-title">
-              Values That Drive Our <span>Execution</span>
-            </h2>
-          </div>
-
-          <div className="about-values-grid">
-            {aboutContent.coreValues.map((val, i) => (
-              <motion.div
-                key={i}
-                className="about-value-card"
-                initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.07 }}
-              >
-                <span className="about-value-num">0{i + 1}</span>
-                <h3 className="about-value-title">{val.title}</h3>
-                <p className="about-value-desc">{val.description}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-
-        {/* ── 6. CTA BANNER ── */}
-        <motion.div
-          className="about-cta"
-          initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }} transition={{ duration: 0.55 }}
-        >
-          <div className="about-cta-orb-a" />
-          <div className="about-cta-orb-b" />
-          <div className="about-cta-inner">
-            <span className="about-cta-tag">Start Your Transformation</span>
-            <h3 className="about-cta-title">
-              Ready to Engineer Your <span>Business Growth?</span>
-            </h3>
-            <p className="about-cta-sub">
-              Partner with TEAMZ to replace uncoordinated marketing with a
-              high-converting digital growth system.
-            </p>
-            <Link href="/contact" className="about-cta-btn">
-              <span>Book Strategy Consultation</span>
-              <ArrowRight className="w-4 h-4" />
+          <div className="mt-12 text-center">
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#10233E] hover:bg-[#1A3358] text-white text-sm font-semibold transition-colors"
+            >
+              Explore Our Three Core Services
+              <ArrowRight className="w-4 h-4 text-[#368BD0]" />
             </Link>
-            <p className="about-cta-note">Free 30-Minute Consultation · No Obligation</p>
           </div>
-        </motion.div>
+        </div>
+      </section>
 
-      </div>
+      <FinalCTASection />
     </main>
   );
 }
